@@ -53,7 +53,7 @@ Some applications for various NR curves are:
 
 <a href="#">[Back to top]</a>
 
-# R<sub>w </sub>
+# R<sub>w</sub>
 The button 'Rw Curve' inserts two functions. The function `RwRate` finds the corresponding Rw curve for the row above. The function `RwCurve` returns the values of the curve at each octave or one-third-octave band.
 
 ## RwCurve
@@ -105,7 +105,7 @@ The final C<sub>tr</sub> value is the difference between this value and the sing
 
 <a href="#">[Back to top]</a>
 
-# STC - Sound Transmission Class
+# STC
 
 The button 'STC Curve' inserts two functions. The function `STCRate` finds the corresponding Rw curve for the row above. The function `STCCurve` returns the values of the curve at each one-third-octave band.
 
@@ -113,7 +113,7 @@ The button 'STC Curve' inserts two functions. The function `STCRate` finds the c
 
 `Function STCCurve(CurveNo As Variant, fstr As String)`
 
-STC is a rating curve defined in *ASTM E413 - 2016 Classification for Rating Sound Insulation*. The standard defines a family of curves of the same shape and the rules for rating a given set of transmission loss data against the set of curves. The Sound Transmission Class is typically used for partition systems tested in the USA. .
+STC (Sound Transmission Class) is system of rating curves defined in *ASTM E413 - 2016 Classification for Rating Sound Insulation*. The standard defines a family of curves of the same shape and the rules for rating a given set of transmission loss data against the set of curves. The Sound Transmission Class is typically used for partition systems tested in the USA. The rating standard only considers frequencies from 125Hz to 4kHz bands (see [ISO standard]((https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw))).
 
 | Reference curve (Rw52) | 125   | 160   | 200   | 250  | 315  | 400  | 500  | 630  | 800  | 1k   | 1.25k | 1.6k | 2k   | 2.5k | 3.15k | 4k |
 |-------|-------|-------|-------|-------|------|------|------|------|------|------|------|-------|------|------|------|-------|
