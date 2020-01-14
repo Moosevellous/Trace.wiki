@@ -1,6 +1,6 @@
 |Go to...| 
 |:--- |
-| [NR](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nr) <br>[NC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nc) <br> [Rw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw-) <br> [Ctr](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#ctrrate) <br> [Lnw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#lnw)  |
+| [NR](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nr) <br> [NC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nc) <br> [Rw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw-) <br> [Ctr](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#ctrrate) <br> [STC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#STC) <br> [Lnw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#lnw)  <br> | 
 
 # NR
 
@@ -74,6 +74,7 @@ The name/value of a particular curve is given by the value at the 500Hz band.
 <a href="#">[Back to top]</a>
 
 ## RwRate
+
 `Function RwRate(DataTable As Variant, Optional Mode As String)`
 
 *ISO717.1* requires that the corresponding curve have a sum of deficiencies less than:
@@ -106,13 +107,52 @@ The final C<sub>tr</sub> value is the difference between this value and the sing
 
 # STC - Sound Transmission Class
 
-TBC
+The button 'STC Curve' inserts two functions. The function `STCRate` finds the corresponding Rw curve for the row above. The function `STCCurve` returns the values of the curve at each one-third-octave band.
+
+## STCCurve
+
+`Function STCCurve(CurveNo As Variant, fstr As String)`
+
+STC is a rating curve defined in *ASTM E413 - 2016 Classification for Rating Sound Insulation*. The standard defines a family of curves of the same shape and the rules for rating a given set of transmission loss data against the set of curves. The Sound Transmission Class is typically used for partition systems tested in the USA. .
+
+| Reference curve (Rw52) | 125   | 160   | 200   | 250  | 315  | 400  | 500  | 630  | 800  | 1k   | 1.25k | 1.6k | 2k   | 2.5k | 3.15k | 4k |
+|-------|-------|-------|-------|-------|------|------|------|------|------|------|------|-------|------|------|------|-------|
+| 1/3 Octave Band | 36   | 39   | 42   | 45  | 48  | 51  | **52**  | 53  | 54  | 55  | 56   | 56  | 56  | 56  | 56  | 56 |
+
+The name/value of a particular curve is given by the value at the 500Hz band. 
+
+![STC_Curves.png](https://github.com/Moosevellous/Trace/blob/master/img/STC_Curves.png)
+
+## STCRate
+
+`Function STCRate(DataTable As Variant, Optional Mode As String)`
+
+The function identifies the STC curve that matches the input spectrum. The identified curve is the highest STC curve that has:
+
+- Sum of deficiencies less than 32 dB
+AND
+- maximum deficiency in any one-third-octave band is less than 8dB
 
 <a href="#">[Back to top]</a>
 
 # Lnw
 
+The button 'Lnw Curve' inserts two functions. The function `LnwRate` finds the corresponding Rw curve for the row above. The function `LnwCurve` returns the values of the curve at each octave or one-third-octave band.
+
+## LnwCurve
+
 The L<sub>nw</sub> rating curve is defined in *ISO717.2 Acoustics - Rating of sound insulation in buildings and of building elements  -- Part 2: Impact sound insulation*. The standard defines a family of curves of the same shape, and the rules for rating a given set of impact sound measurements against the set of curves. 
+
+`Function LnwCurve(CurveNo As Variant, fstr As String) 'Optional Mode As String)`
+
+| Reference Curve L<sub>nw</sub>60 | 100 | 125 | 160 | 200 | 250 | 315 | 400 | 500 | 630 | 800 | 1k | 1.25k | 1.6k | 2k | 2.5k | 3.15k |
+|---|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|----|-------|------|----|------|-------|
+|1/3 Octave Band| 62  | 62  | 62  | 62  | 62  | 62  | 61  | 60  | 59  | 58  | 57 | 54    | 51   | 48 | 45   | 42    |
+|Octave Band |    |62   |   |   |62 |  |  | 60 |  |  |  57  |  |  |48 | | |
+
+![LnwCurves](https://github.com/Moosevellous/Trace/blob/master/img/LnwCurves.png)
+
+<a href="#">[Back to top]</a>
 
 ## LnwRate
 
@@ -124,18 +164,5 @@ or
 - 10 dB (in octave bands)
 
 The function adds each band that is below the curve to `SumDeficiencies`. If the result is less than the allowable sum of deficiencies, the curve is moved down by 1dB and the process loops. Once the maximum allowable sum of deficiencies is exceeded, the curve is moved up 1dB (as this sum of deficiencies is not allowed). 
-
-![LnwCurves](https://github.com/Moosevellous/Trace/blob/master/img/LnwCurves.png)
-
-<a href="#">[Back to top]</a>
-
-## LnwCurve
-
-`Function LnwCurve(CurveNo As Variant, fstr As String) 'Optional Mode As String)`
-
-| Reference Curve L<sub>nw</sub>60 | 100 | 125 | 160 | 200 | 250 | 315 | 400 | 500 | 630 | 800 | 1k | 1.25k | 1.6k | 2k | 2.5k | 3.15k |
-|---|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|----|-------|------|----|------|-------|
-|1/3 Octave Band| 62  | 62  | 62  | 62  | 62  | 62  | 61  | 60  | 59  | 58  | 57 | 54    | 51   | 48 | 45   | 42    |
-|Octave Band |    |62   |   |   |62 |  |  | 60 |  |  |  57  |  |  |48 | | |
 
 <a href="#">[Back to top]</a>
