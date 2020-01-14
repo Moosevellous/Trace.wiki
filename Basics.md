@@ -8,7 +8,7 @@ The form applies the formulas to the correct ranges of cells, depending on sheet
 
 ## SPLSUM
 
-Automatically inserts formulas for logarithmic addition of values using the usual formula
+Inserts formulas for logarithmic addition of values using the formula:
 
 `SPLSUM=10*LOG(10^(SPL1/10) + 10^(SPL2/10) + 10(SPL3/10) ....)`
 
@@ -16,9 +16,9 @@ Automatically inserts formulas for logarithmic addition of values using the usua
 
 ## SPLAV
 
-Automatically inserts formulas for logarithmic average of values using the usual formula
+Inserts formulas for logarithmic average of values using the formula:
 
-`SPLSAV=10*LOG(10^(SPL1/10) + 10^(SPL2/10) + 10(SPL3/10) ....)-10*LOG(n)`
+`SPLAV=10*LOG(10^(SPL1/10) + 10^(SPL2/10) + 10(SPL3/10) ....)-10*LOG(n)`
 
 `where n=number of samples`
 
@@ -26,13 +26,17 @@ Automatically inserts formulas for logarithmic average of values using the usual
 
 ## SPLMINUS
 
+Inserts formulas for logarithmic subtraction of values using the formula:
+
 `SPLMINUS=10*LOG(10^(SPL1/10) - 10^(SPL2/10))`
 
 `Public Function SPLMINUS(SPLtotal As Double, SPL2 As Double) As Variant`
 
+Note that only two values are accepted for `SPLMINUS`, as opposed to `SPLSUM` and `SPLAV`, which accept Range inputs.
+
 # Conditionals
 
-Both of the following functions use conditional operators contained in a string to determine if the numbers should be included in the set of values. 
+The funcitons `SPLSUMIF` and `SPLAVIF` use conditional operators contained in a string to determine if the numbers should be included in the set of values. 
 
 | Symbol | Operator |
 | --- | --- |
@@ -42,24 +46,42 @@ Both of the following functions use conditional operators contained in a string 
 | ">" | Greater Than | 
 | "<" | Less Than | 
 
-## SPLSUMIF
+### SPLSUMIF
 
 `Function SPLSUMIF(SumRange As Range, Condition As String, Optional ConditionRange As Variant)`
 
-## SPLAVIF
+### SPLAVIF
 
 `Function SPLAVIF(SumRange As Range, ConditionStr As String, Optional ConditionRange As Variant)`
 
-# Misc. (still to come)
+# Misc. 
 
 ## Wavelength
 
+`Function GetWavelength(fstr As String, SoundSpeed As Long)`
+
 ## Speed of Sound
+
+`Function GetSpeedOfSound(temp As Long, Optional IsKelvin As Boolean)`
+
+Included as a part of the Wavelength function, not for each octave band. Function assumes the following values:
+
+|Parameter | Value |
+| --- | --- |
+| Gamma | 1.4 |
+| R | 287.1848 |
+
+Note that the variable for Temperature `temp` is assumed to be input as Celcius.
+
+`Function GetSpeedOfSound(temp As Long, Optional IsKelvin As Boolean)`
 
 ## Frequency Band Cutoff
 
 Calculates the frequency band cutoff values for octave and third octave filters according to [ANSI S1.11](https://law.resource.org/pub/us/cfr/ibr/002/ansi.s1.11.2004.pdf)
 
-`function GetFrequencyBandCutoff()`
-
 `Function FrequencyBandCutoff(freq As String, Mode As String, Optional bandwidth As Double, Optional baseTen As Boolean)`
+
+| Symbol | Operator | Formula |
+| --- | --- | --- |
+| "upper" | upper cutoff frequency | `fm * G ^ (1 / (2 * bandwidth))` |
+| "lower" | Greater Than or Equal To | `fm * G ^ (-1 / (2 * bandwidth))` |
