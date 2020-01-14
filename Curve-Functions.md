@@ -1,6 +1,6 @@
 |Go to...| 
 |:--- |
-| [NR](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nr) <br> [NC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nc) <br> [Rw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw-) <br> [Ctr](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#ctrrate) <br> [STC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#STC) <br> [Lnw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#lnw)  <br> | 
+| [NR](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nr) <br> [NC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#nc) <br> [Rw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw) <br> [Ctr](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#ctrrate) <br> [STC](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#STC) <br> [Lnw](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#lnw)  <br> | 
 
 # NR
 
@@ -113,7 +113,7 @@ The button 'STC Curve' inserts two functions. The function `STCRate` finds the c
 
 `Function STCCurve(CurveNo As Variant, fstr As String)`
 
-STC (Sound Transmission Class) is system of rating curves defined in *ASTM E413 - 2016 Classification for Rating Sound Insulation*. The standard defines a family of curves of the same shape and the rules for rating a given set of transmission loss data against the set of curves. The Sound Transmission Class is typically used for partition systems tested in the USA. The rating standard only considers frequencies from 125Hz to 4kHz bands (see [ISO standard]((https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw))).
+STC (Sound Transmission Class) is system of rating curves defined in *ASTM E413 - 2016 Classification for Rating Sound Insulation*. The standard defines a family of curves of the same shape and the rules for rating a given set of transmission loss data against the set of curves. The Sound Transmission Class is typically used for partition systems tested in the USA. The rating standard only considers frequencies from 125Hz to 4kHz bands - see [ISO standard](https://github.com/Moosevellous/Trace/wiki/Curve-Functions#rw).
 
 | Reference curve (Rw52) | 125   | 160   | 200   | 250  | 315  | 400  | 500  | 630  | 800  | 1k   | 1.25k | 1.6k | 2k   | 2.5k | 3.15k | 4k |
 |-------|-------|-------|-------|-------|------|------|------|------|------|------|------|-------|------|------|------|-------|
