@@ -12,6 +12,8 @@
 
 ### [Import](https://github.com/Moosevellous/Trace/wiki/Import)
 
+###[Load](https://github.com/Moosevellous/Trace/wiki/Load)
+
 ### [Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions)
 
 [Distance Attenuation](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#distance-attenuation)
@@ -23,8 +25,6 @@
 ### [Row Operations](https://github.com/Moosevellous/Trace/wiki/Row-Functions)
 
 ### [Sheet Tools](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions)
-
-### [Standard Calculations](https://github.com/Moosevellous/Trace/wiki/Standard-Calculations)
 
 ### [SWL Estimation](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions)
 
