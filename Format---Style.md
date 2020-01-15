@@ -31,4 +31,8 @@ Formatting to cells is applied through the NumberFormat attribute in VBA. Format
 
 # Target
 
-Applies colouring to the cells using a 'traffic light' system. Conditional formatting will be applied to the correct columns to indicate when the target it met, marginal or exceeds.
+Applies colouring to the cells using a 'traffic light' system. Conditional formatting will be applied to the correct columns to indicate when the target it met, marginal or exceeds in a 'traffic light' format.
+
+![frmTarget.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmTarget.JPG)
+
+Formatting may be applied to whole numbers or to the maximum allowable level, accounting for rounding of values up to 0.4dB above the target.
