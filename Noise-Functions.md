@@ -140,7 +140,7 @@ C<sub>3</sub>= [1+(5$\lambda$/e)<sup>2</sup>]/[(1/3)+(5$\lambda$/e)<sup>2</sup>]
 <a href="#">[Back to top]</a>
 
 # Distance Attenuation
-## Point Source
+## Point (spherical)
 
 When the source is sufficiently small, we assume that the origin  of the sound is a single point in space that spreads out spherically, such that the sound pressure per area is reduced by the area of a sphere, `4*PI(R^2)`. The Q term to be either 1, 2, 4, or 8 to represent a fraction of a sphere, either pure spherical spreading (Q = 1), half spherical spreading (Q=2) and so on, up to a source in the corner of a room, 1/8th spherical spreading (Q = 8).
 
@@ -154,7 +154,7 @@ As one would expect, a doubling of the Q factor  results in a 3dB  reduction in 
 
 <a href="#">[Back to top]</a>
 
-## Line Source
+## Line (cylindrical)
 Consider a line source as spreading out as the surface area of a cylinder 2*PI(R^2). The Q term to be either 1, 2, 4, or 8 to represent a fraction of a cylinder, either pure cylindrical spreading (Q = 1), half cylindrical spreading (Q=2) and so on.
 
 The formula is therefore: `10*log(Q/2*PI*R)`
@@ -163,7 +163,7 @@ The formula is therefore: `10*log(Q/2*PI*R)`
 
 <a href="#">[Back to top]</a>
 
-## Plane Source
+## Plane 
 `-10*LOG(H*L)+10*LOG(ATAN((H*L)/(L*R*SQRT((H^2)+(L^2)+(4*R^2)))))-2`
 
 For a plane source, the attenuation depends on 3 variables. The height of the plane, the width of the plane, and the distance from the plane (H, L, and R respectively).
@@ -174,7 +174,15 @@ It should be noted that while the above equation looks intimidating, at large di
 
 <a href="#">[Back to top]</a>
 
-## Area correction
+## Ratio
+
+Inserts the difference in distance attenuation from the ratio of distances.
+
+`=20*LOG($N10/$O10)`
+
+<a href="#">[Back to top]</a>
+
+# Area correction
 The correction for area is:
 `10*log(A)`
 
