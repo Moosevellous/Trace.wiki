@@ -12,7 +12,7 @@
 
 ### [Import](https://github.com/Moosevellous/Trace/wiki/Import)
 
-###[Load](https://github.com/Moosevellous/Trace/wiki/Load)
+### [Load](https://github.com/Moosevellous/Trace/wiki/Load)
 
 ### [Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions)
 
