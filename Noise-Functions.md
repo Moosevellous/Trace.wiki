@@ -4,7 +4,7 @@
 |[ISO 9613](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#iso9613-2) <br> |
 |Distance Attenuation <br> [Point (spherical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#point-spherical) <br> [Line (cylindrical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#line-cylindrical) <br> [Plane](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#plane-source) <br> [Ratio](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#ratio)|
 |[Area correction](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#area-correction)|
-|Mechanical Elements <br>[ASHRAE Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#ashrae-duct) <br> [Flex Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#flex-duct) <br> [End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#end-reflection-loss-erl) <br> [Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#regenerated-noise) <br>[Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#elbow--bend) <br>[Duct Split](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-split) <br>[Silencer](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#silencer) <br>[Louvres](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#acoustic-louvres)|
+|Mechanical Elements <br>[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#solid-duct) <br> [Flex Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#flex-duct) <br> [End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#end-reflection-loss-erl) <br> [Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#regenerated-noise) <br>[Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#elbow--bend) <br>[Duct Split](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-split) <br>[Silencer](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#silencer) <br>[Louvres](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#acoustic-louvres)|
 | Room Loss <br> [Classic](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#classic) <br> [RT Method](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#rt-method) <br> [Room Constant](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-constant) |
 |[Direct Reverberant Sum](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#direct--reverberant-sum)|
 
@@ -191,11 +191,50 @@ The button `Area Correction` applies the formula to all octave bands or one-thir
 <a href="#">[Back to top]</a>
 
 # Mech Elements
-## ASHRAE Duct
+
+## Solid Duct
+
+Predicts the down-duct attenuation from solid ducts (lined or unlined) according to 2 methods. Reynolds method uses empirically derived formula to estimate the attenuation given the input parameters. The ASHRAE method selects the closest dimensions from the tables of data provided in their documentation.
+
+![frmSolidDuct.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmDuctAtten.JPG)
+
+### Reynolds Method
+
+`Function GetReynoldsDuct(freq As String, H As Double, w As Double, thickness As Double, L As Double)`
+
+Note that all parameters are input as millimetres, except for Length, which is input as metres. 
+
+The insertion loss is calculated using the formula:
+
+`IL = (3.281 * b(i)) * ((0.305 * PonA) ^ c(i)) * ((0.039 * thickness) ^ d(i)) * L`
+
+where the `PonA` is the ratio of perimeter to area of the duct and values of `b` , `c` and `d` are defined as:
+
+| constant | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| b  | 0.0133 | 0.0574 |  0.271 |  1.0147 |  1.77 |  1.392 |  1.518 |  1.581 | 
+| c | 1.959 |  1.41 |  0.824 |  0.5 |  0.695 |  0.802 |  0.451 |  0.219 | 
+| d  | 0.917 |  0.941 |  1.079 |  1.087 |  0 |  0 |  0 |  0 | 
+
+For 250Hz octave band and below, additional attenuation is calculated using:
+
+`Attn = 0.066 * ((0.305 * PonA) ^ 0.8) * L`
+
+for 500Hz octave band and above, if `PonA>=10`
+
+`Attn = 55.8 * ((0.305 * PonA) ^ -0.25) * (f ^ -0.85) * L`
+
+for 500Hz octave band and above, if `PonA<10`
+
+`Attn = 5.38 * ((0.305 * PonA) ^ 0.73) * (f ^ -0.58) * L`
+
+The value returned is then the sum of the insertion loss and additional attenuation. The maximum allowable value returned is -40dB.
+
+### ASHRAE Table
 
 `Function GetASHRAEDuct(freq As String, H As Long, w As Long, DuctType As String, Length As Double)`
 
-Sound attenuation and insertion losses of sheet metal ducts are outlined in ASHRAE handbook, Chapter 48 _”Noise and Vibration Control”_. The handbook provides the insertion loss values of a given duct size at each frequency is given by:
+Sound attenuation of sheet metal ducts are outlined in ASHRAE handbook, Chapter 48 _”Noise and Vibration Control”_. The handbook provides the insertion loss values of a given duct size at each frequency and is given by:
 
 - Dimensions of duct – width and height (in mm)
 - Length of duct (in m)
