@@ -137,7 +137,7 @@ AND
 
 # Lnw
 
-The button 'Lnw Curve' inserts two functions. The function `LnwRate` finds the corresponding Ln curve for the row above. The function `LnwCurve` returns the values of the curve at each octave or one-third-octave band.
+The button 'Lnw Curve' inserts two functions. The function `LnwRate` finds the corresponding Lnw curve for the row above. The function `LnwCurve` returns the values of the curve at each octave or one-third-octave band.
 
 ## LnwCurve
 
