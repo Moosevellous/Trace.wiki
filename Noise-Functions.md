@@ -549,6 +549,23 @@ TBC
 
 ![frmDuctSplit.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmDuctSplit.JPG)
 
+When sound traveling in a duct encounters a junction, the sound power contained in the main duct is distributed between the branches associated with the junction. The dominant component of this distribution is associated with the energy division between ducts which is determined by the ratio of cross-sectional areas. The following table lists some example values.
+
+|  S<sub>Bi</sub>/∑S<sub>Bi</sub> | Attenuation, dB|     |  S<sub>Bi</sub>/∑S<sub>Bi</sub> | Attenuation, dB| 
+|---|---|---|---|---|
+| 1 | 0 | | 0.1 | 10 |
+| 0.8 | 1 | | 0.08 | 11 |
+| 0.63 | 2 | | 0.063 | 12 |
+| 0.5 | 3 | | 0.05 | 13 |
+| 0.4 | 4 | | 0.04 | 14 |
+| 0.32 | 5 | | 0.032 | 15 |
+| 0.25 | 6 | | 0.025 | 16 |
+| 0.2 | 7 | | 0.02 | 17 |
+| 0.16 | 8 | | 0.016 | 18 |
+| 0.12 | 9 | | 0.012 | 19 |
+
+
+
 <a href="#">[Back to top]</a>
 
 ## Silencer
