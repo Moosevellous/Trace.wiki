@@ -647,7 +647,7 @@ While in multi-mode, TLout is:
 
 `TLout = 20 * Application.WorksheetFunction.Log10(f * SurfaceMass) – 45`
 
-However, in no case that the TLout be greater than 45 dB:
+However, TLout must be no greater than 45 dB:
 
 `If TLout > 45 Then TLout = 45`
 
