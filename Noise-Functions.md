@@ -543,6 +543,8 @@ TBC
 
 `Function GetElbowLoss(fstr As String, W As Double, elbowShape As String, DuctLining As String, VaneType As String)`
 
+![ElbowsDiagram.JPG](https://github.com/Moosevellous/Trace/blob/master/img/ElbowsDiagram.JPG)
+
 <a href="#">[Back to top]</a>
 
 ## Duct Split
@@ -627,7 +629,31 @@ TBC
 
 ## Duct Breakout
 
-TBC
+`Function GetDuctBreakout(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
+
+This function uses the NEBB method to calculate sound breakout from a duct, based on the duct dimensions and duct wall properties.
+
+![BreakoutDiagram.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutDiagram.JPG)
+
+For rectangular ducts, the transmission loss for breakout is divided into regions by frequency: a region where plane mode transmission within the duct is dominant; and a region where multimode transmission is dominant as shown here:
+
+![BreakoutGraph.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutGraph.JPG)
+
+If plane mode predominates, TLout is:
+
+`TLout = 10 * Application.WorksheetFunction.Log10((f * (SurfaceMass ^ 2)) / (w + H)) + 17`
+
+While in multi-mode, TLout is:
+
+`TLout = 20 * Application.WorksheetFunction.Log10(f * SurfaceMass) – 45`
+
+However, in no case that the TLout be greater than 45 dB:
+
+`If TLout > 45 Then TLout = 45`
+
+In addition, when the fundamental wall resonance is below the frequency range of interest or the minimum transmission loss is dependent on duct dimensions, minimum TLout is:
+
+`TLoutMin = 10 * Application.WorksheetFunction.Log10(2 * L * 1000 * ((1 / w) + (1 / H)))`
 
 ## Duct Break-in
 
