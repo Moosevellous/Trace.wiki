@@ -68,21 +68,6 @@ Copies the formula in column E across to all adjacent bands. Used by other formu
 
 <a href="#">[Back to top]</a>
 
-
-# 10Log(n)
-
-Number of sources correction using the formula `10*log(n)`  with `n` input as a value in the parameter column
-
-<a href="#">[Back to top]</a>
-
-
-# 10Log(1/t)
-
-Time correction using the formula `10*log(1/t)` with `t` input as a value in the parameter column.
-
-<a href="#">[Back to top]</a>
-
-
 # Convert
 ## 1/3 to 1/1 Spectrum
 Converts transmission loss data from one third octave bands to octave bands using the following function:
