@@ -8,6 +8,10 @@
 
 ### [Curves](https://github.com/Moosevellous/Trace/wiki/Curve-Functions)
 
+### [Database](https://github.com/Moosevellous/Trace/wiki/Database)
+
+### [Help](https://github.com/Moosevellous/Trace/wiki/Help)
+
 ### [Format/Style](https://github.com/Moosevellous/Trace/wiki/Format---Style)
 
 ### [Import](https://github.com/Moosevellous/Trace/wiki/Import)
@@ -16,11 +20,11 @@
 
 ### [Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions)
 
-### [Mechanical](https://github.com/Moosevellous/Trace/wiki/Mechanical)
-
 [Distance Attenuation](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#distance-attenuation)
 
 [Room Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-loss)
+
+### [Mechanical](https://github.com/Moosevellous/Trace/wiki/Mechanical)
 
 ### [Row Operations](https://github.com/Moosevellous/Trace/wiki/Row-Functions)
 
