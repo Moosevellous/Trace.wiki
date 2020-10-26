@@ -2,7 +2,7 @@
 
 ### [Wiki Home](https://github.com/Moosevellous/Trace/wiki)
 
-## Functions
+## Ribbon Groups (alphabetical)
 
 ### [Basics](https://github.com/Moosevellous/Trace/wiki/Basics)
 
@@ -20,10 +20,6 @@
 
 ### [Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions)
 
-[Distance Attenuation](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#distance-attenuation)
-
-[Room Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-loss)
-
 ### [Mechanical](https://github.com/Moosevellous/Trace/wiki/Mechanical)
 
 ### [Row Operations](https://github.com/Moosevellous/Trace/wiki/Row-Functions)
@@ -38,7 +34,7 @@
 
 ### [Design Principles](https://github.com/Moosevellous/Trace/wiki/Design-Principles)
 
-### [Other Features](https://github.com/Moosevellous/Trace/wiki/Other-Features)
-
 ### [Program Structure](https://github.com/Moosevellous/Trace/wiki/Program-Structure)
+
+### [Other Features](https://github.com/Moosevellous/Trace/wiki/Other-Features)
 
