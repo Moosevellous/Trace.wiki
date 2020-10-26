@@ -1,24 +1,17 @@
-# Add Sheet
+# Sheet
 
-If you're starting a new calculation, this is where to start. This button loads one of the blank calculation sheets. The user can then make full use of the available buttons on the ribbon to build the calculation
+If you're starting a new calculation, this is where to start. This button loads one of the blank calculation sheets. The user can then click the buttons on the ribbon to build the calculation. The template sheets are:
+- OCT
+- OCTA
+- MECH
+- TO
+- TOA
+- LF_OCT
+- LF_TO
+- CVT
+- Style
 
-![AddSheet.JPG](https://github.com/Moosevellous/Trace/blob/master/img/AddSheet.JPG)
-
-# Clone Sheet
-
-Inserts a new sheet of the same type as the current sheet.
-
-# Calc/Field Sheets
-
-Loads one of the pre-built calculation sheets, grouped into:
-
-- Calculation sheets 
-- Field sheets
-- Equipment Import sheets
-
-![LoadImportSheets.JPG](https://github.com/Moosevellous/Trace/blob/master/img/LoadImportSheets.JPG)
-
-## Standard Calc
+# Calc
 
 Calculations set up for routine work, with users only required to change the inputs to the calculation. The list of Standard Calc sheets is generated from all the files in:
 
@@ -44,18 +37,18 @@ Some Standard Calc sheets include:
 | SSI  | Simple Spring Isolation Calculator | Checks transmissibility of springs   - no damping                                                                                 |
 | JIS  | SPL to SWL (JIS method)            | Converts FCU SPLs to   SWL reverse engineered paths and some assumptions (ROUGH)                                                  |
 
+# Other
+
 ## Field Sheet
 
-Used to enter information about measurements in the field. Field sheet templates may include:
 
-- Environmental noise measurements
-- Airborne Sound Insulation Testing
-- Structure-borne Sound Insulation Testing
-- Noise Logging
+## Equipment Import
 
-The list of Field sheets is generated from all the files in:
 
-_...TraceRootFolder\Field Sheets_
+
+## Field Sheet
+
+
 
 ## Equipment Import
 
