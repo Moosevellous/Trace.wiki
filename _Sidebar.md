@@ -12,13 +12,13 @@
 
 ### [Import](https://github.com/Moosevellous/Trace/wiki/Import)
 
-### [Load](https://github.com/Moosevellous/Trace/wiki/Load)
+### [New](https://github.com/Moosevellous/Trace/wiki/New)
 
 ### [Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions)
 
-[Distance Attenuation](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#distance-attenuation)
+### [Mechanical](https://github.com/Moosevellous/Trace/wiki/Mechanical)
 
-[Mech Elements](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#mech-elements)
+[Distance Attenuation](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#distance-attenuation)
 
 [Room Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-loss)
 
