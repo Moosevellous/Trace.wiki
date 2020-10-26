@@ -3,7 +3,6 @@
 |[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#solid-duct) <br> 
 [Flex Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#flex-duct) <br> 
 [End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Mechanical#end-reflection-loss-erl) <br> 
-[Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Mechanical#regenerated-noise) <br>
 [Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Mechanical#elbow--bend) <br>
 [Duct Split](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-split) <br>
 [Silencer](https://github.com/Moosevellous/Trace/wiki/Mechanical#silencer) <br>
@@ -12,6 +11,7 @@
 [Duct Breakout](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-breakout) <br> 
 [Duct Break-in](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-break-in) <br> 
 [Duct Directivity](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-directivity) |
+[Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Mechanical#regenerated-noise) <br>
 
 # Mech Elements
 
@@ -358,12 +358,6 @@ Note that the variable `freq` is converted to a value using the Trace function `
 
 <a href="#">[Back to top]</a>
 
-## Regenerated noise
-
-TBC
-
-<a href="#">[Back to top]</a>
-
 ## Elbow / Bend
 
 `Function GetElbowLoss(fstr As String, W As Double, elbowShape As String, DuctLining As String, VaneType As String)`
@@ -559,3 +553,9 @@ Directivity loss vs angle and frequency for various duct diameters
 | 914         |165       |-6     |-11     |-20     |-20     |-22      |-27      |-29      |-38      |
 
 </details>
+
+## Regenerated noise
+
+TBC
+
+<a href="#">[Back to top]</a>
