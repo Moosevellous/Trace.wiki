@@ -1,17 +1,17 @@
 |Go to... |
 |:--- |
-|[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#solid-duct) <br> 
-[Flex Duct](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#flex-duct) <br> 
-[End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#end-reflection-loss-erl) <br> 
-[Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#regenerated-noise) <br>
-[Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#elbow--bend) <br>
-[Duct Split](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-split) <br>
-[Silencer](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#silencer) <br>
-[Louvres](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#acoustic-louvres)  <br> 
-[Plenum](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#plenum) <br> 
-[Duct Breakout](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-breakout) <br> 
-[Duct Break-in](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-break-in) <br> 
-[Duct Directivity](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#duct-directivity) |
+|[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#solid-duct) <br> 
+[Flex Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#flex-duct) <br> 
+[End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Mechanical#end-reflection-loss-erl) <br> 
+[Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Mechanical#regenerated-noise) <br>
+[Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Mechanical#elbow--bend) <br>
+[Duct Split](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-split) <br>
+[Silencer](https://github.com/Moosevellous/Trace/wiki/Mechanical#silencer) <br>
+[Louvres](https://github.com/Moosevellous/Trace/wiki/Mechanical#acoustic-louvres)  <br> 
+[Plenum](https://github.com/Moosevellous/Trace/wiki/Mechanical#plenum) <br> 
+[Duct Breakout](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-breakout) <br> 
+[Duct Break-in](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-break-in) <br> 
+[Duct Directivity](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-directivity) |
 
 # Mech Elements
 
