@@ -1,15 +1,15 @@
 # Sheet
 
 If you're starting a new calculation, this is where to start. This button loads one of the blank calculation sheets. The user can then click the buttons on the ribbon to build the calculation. The template sheets are:
-- OCT
-- OCTA
-- MECH
-- TO
-- TOA
-- LF_OCT
-- LF_TO
-- CVT
-- Style
+- OCT (Octave bands linear input)
+- OCTA (Octave bands A-weighted input)
+- MECH (Octave bands, linear input, regenerated noise section)
+- TO (One-third octave bands, linear input)
+- TOA (One-third octave bands, A-weighted input)
+- LF_OCT (Low frequency octave bands)
+- LF_TO (Low frequency one-third octave bands)
+- CVT (Converts from one-third octave bands to octave bands)
+- Style (A guide to the cell styles within Trace)
 
 # Calc
 
@@ -41,17 +41,13 @@ Some Standard Calc sheets include:
 
 ## Field Sheet
 
+Used to note down information or measurements in the field. The templates for field sheets are in:
 
-## Equipment Import
-
-
-
-## Field Sheet
-
-
+_...TraceRootFolder\Field Sheets_
 
 ## Equipment Import
 
 Used to process data from different pieces of equipment. Data can then be further processed for assessment or presented graphically in tables or figures. The list of Equipment Import sheets is generated from all the files in:
 
 _...TraceRootFolder\Equipment Import Sheets_
+
