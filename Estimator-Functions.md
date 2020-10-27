@@ -1,64 +1,24 @@
 |Go to...| 
 |:--- |
-| [Fan Simple ](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#fan-simple) <br> [Pump Simple](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#pump-simple) <br> [Cooling Tower](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#cooling-tower)<br>[Electric Motor](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#electric-motor) <br> [Compressor](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#compressor) <br> [Gas Turbine](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#gas-turbines) <br> [Steam Turbine](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#steam-turbines)  |
+| [Boiler](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#Boiler) <br> [Compressor](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#compressor) <br> [Cooling Tower](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#cooling-tower) <br> [Electric Motor](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#electric-motor) <br> [Fan Simple](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#fan-simple) <br> [Pump Simple](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#pump-simple) <br> [Gas Turbine](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#gas-turbines) <br> [Steam Turbine](https://github.com/Moosevellous/Trace/wiki/Estimator-Functions#steam-turbines) |
 
+# Boiler
 
-# Fan Simple
-
-`Function LwFanSimple(freq As String, v As Double, P As Double, FanType As String)`
-
-![frmFanSimple.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmFanSimple.JPG)
-
-From Biess and Hansen, the overall Sound Power of a fan can be approximated by:
-
-Lw=10log(v)+20log(P)+40
-
-Where v is the volumetric flowrate of the fan
-
-and P is the static pressure of the fan
-
-The following spectral corrections apply to different fan types:
-
-|  -  | 63 | 125 | 250 | 500 | 1k | 2k | 4k |  
-| --- | --- | --- | --- | --- | --- | --- | --- | 
-| Forward curved centrifugal | -5 |  -10 |  -15 |  -20 |  -25 |  -28 |  -31 |  
-| Backward curved centrifugal | -10 |  -11 |  -10 |  -15 |  -20 |  -25 |  -30 |  
-| Radial or paddle blade | 3 |  -3 |  -10 |  -11 |  -15 |  -19 |  -23 |  
-| Axial | -8 |  -8 |  -6 |  -7 |  -8 |  -12 |  -16 |  
-| Bifurcated| -3 |  -3 |  -4 |  -5 |  -7 |  -8 |  -11 | 
-| Propeller fan (approx)  | -3 |  -4 |  -1 |  -8 |  -12 |  -13 |  -20 |  
-| Variable inlet vanes - 100% | 0 |  0 |  0 |  0 |  0 |  0 |  0 |  
-| Variable inlet vanes - 80% | 8 |  5 |  4 |  4 |  4 |  4 |  4 |  
-| Variable inlet vanes - 60% | 8 |  7 |  6 |  5 |  5 |  5 |  5 | 
-| Variable inlet vanes - 40% | 3 |  2 |  1 |  0 |  0 |  0 |  1 | 
+TBC
 
 <a href="#">[Back to top]</a>
 
-# Pump Simple
+# Compressor
 
-Pumps are pieces of mechanical plant which move a fluid through a system. The motor on the pump is usually the main source of noise. 
+For small compressors:
 
-![CentrifPump.png](https://github.com/Moosevellous/Trace/blob/master/img/CentrifPump.png)
+|             | 31.5 | 63 | 125 | 250 | 500 | 1k  | 2k  | 4k | 8k |
+|-------------|------|----|-----|-----|-----|-----|-----|----|----|
+| Up to 1.5kW | 90   | 89 | 89  | 88  | 91  | 94  | 94  | 92 | 89 |
+| 2kW to 6 kW | 95   | 92 | 92  | 91  | 94  | 97  | 97  | 95 | 92 |
+| 7kW to 75kW | 100  | 95 | 95  | 94  | 97  | 100 | 100 | 98 | 95 |
 
-To estimate the sound levels from pumps, the estimator tool uses the method from  _Engineering Noise Control_ (Bies and Hansen) Table 11.10: 
-
-| Speed range(RPM) | Equation |  |
-| --- | --- | --- |
-|  | Under 75kW | Above 75kW |
-| 3000-3600 | 72+10log(kW) | 86+3log(kW) |
-| 1600-1800 | 75+10log(kW) | 89+3log(kW) |
-| 1000-1500 | 70+10log(kW) | 84+3log(kW) |
-| 450-900 | 68+10log(kW) | 82+3log(kW) |
-
-The Pump estimator tool looks like this:
-
-![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPumpLw.JPG)
-
-The corrections to derive sound pressure at 1 metre are as follows:
-
-| Octave Band | 31.5 | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Correction | -13 | -12 | -11 | -9 | -9 | -6 | -9 | -13 | -19 |
+![frmEstCompressorSmall.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmEstCompressorSmall.JPG)
 
 <a href="#">[Back to top]</a>
 
@@ -146,17 +106,62 @@ Corrections can be applied to Totally Enclosed Fan Cooled (TEFC) types and Drip 
 
 <a href="#">[Back to top]</a>
 
-# Compressor
+# Fan Simple
 
-For small compressors:
+`Function LwFanSimple(freq As String, v As Double, P As Double, FanType As String)`
 
-|             | 31.5 | 63 | 125 | 250 | 500 | 1k  | 2k  | 4k | 8k |
-|-------------|------|----|-----|-----|-----|-----|-----|----|----|
-| Up to 1.5kW | 90   | 89 | 89  | 88  | 91  | 94  | 94  | 92 | 89 |
-| 2kW to 6 kW | 95   | 92 | 92  | 91  | 94  | 97  | 97  | 95 | 92 |
-| 7kW to 75kW | 100  | 95 | 95  | 94  | 97  | 100 | 100 | 98 | 95 |
+![frmFanSimple.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmFanSimple.JPG)
 
-![frmEstCompressorSmall.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmEstCompressorSmall.JPG)
+From Biess and Hansen, the overall Sound Power of a fan can be approximated by:
+
+Lw=10log(v)+20log(P)+40
+
+Where v is the volumetric flowrate of the fan
+
+and P is the static pressure of the fan
+
+The following spectral corrections apply to different fan types:
+
+|  -  | 63 | 125 | 250 | 500 | 1k | 2k | 4k |  
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| Forward curved centrifugal | -5 |  -10 |  -15 |  -20 |  -25 |  -28 |  -31 |  
+| Backward curved centrifugal | -10 |  -11 |  -10 |  -15 |  -20 |  -25 |  -30 |  
+| Radial or paddle blade | 3 |  -3 |  -10 |  -11 |  -15 |  -19 |  -23 |  
+| Axial | -8 |  -8 |  -6 |  -7 |  -8 |  -12 |  -16 |  
+| Bifurcated| -3 |  -3 |  -4 |  -5 |  -7 |  -8 |  -11 | 
+| Propeller fan (approx)  | -3 |  -4 |  -1 |  -8 |  -12 |  -13 |  -20 |  
+| Variable inlet vanes - 100% | 0 |  0 |  0 |  0 |  0 |  0 |  0 |  
+| Variable inlet vanes - 80% | 8 |  5 |  4 |  4 |  4 |  4 |  4 |  
+| Variable inlet vanes - 60% | 8 |  7 |  6 |  5 |  5 |  5 |  5 | 
+| Variable inlet vanes - 40% | 3 |  2 |  1 |  0 |  0 |  0 |  1 | 
+
+<a href="#">[Back to top]</a>
+
+# Pump Simple
+
+Pumps are pieces of mechanical plant which move a fluid through a system. The motor on the pump is usually the main source of noise. 
+
+![CentrifPump.png](https://github.com/Moosevellous/Trace/blob/master/img/CentrifPump.png)
+
+To estimate the sound levels from pumps, the estimator tool uses the method from  _Engineering Noise Control_ (Bies and Hansen) Table 11.10: 
+
+| Speed range(RPM) | Equation |  |
+| --- | --- | --- |
+|  | Under 75kW | Above 75kW |
+| 3000-3600 | 72+10log(kW) | 86+3log(kW) |
+| 1600-1800 | 75+10log(kW) | 89+3log(kW) |
+| 1000-1500 | 70+10log(kW) | 84+3log(kW) |
+| 450-900 | 68+10log(kW) | 82+3log(kW) |
+
+The Pump estimator tool looks like this:
+
+![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPumpLw.JPG)
+
+The corrections to derive sound pressure at 1 metre are as follows:
+
+| Octave Band | 31.5 | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Correction | -13 | -12 | -11 | -9 | -9 | -6 | -9 | -13 | -19 |
 
 <a href="#">[Back to top]</a>
 
