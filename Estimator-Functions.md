@@ -4,7 +4,7 @@
 
 # Boiler
 
-TBC
+![frmEstBoiler](https://github.com/Moosevellous/Trace/blob/master/img/frmEstBoiler.JPG)
 
 <a href="#">[Back to top]</a>
 
@@ -102,7 +102,7 @@ Corrections can be applied to Totally Enclosed Fan Cooled (TEFC) types and Drip 
 | TEFC | 14   | 14 | 11  | 9   | 6   | 6  | 7  | 12 | 20 |
 | DRPR | 9    | 9  | 7   | 7   | 6   | 9  | 12 | 18 | 27 |
 
-![frmEstMotor.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmEstMotor.JPG)
+![frmEstMotor.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmEstElectricMotorSmall.JPG)
 
 <a href="#">[Back to top]</a>
 
@@ -110,7 +110,7 @@ Corrections can be applied to Totally Enclosed Fan Cooled (TEFC) types and Drip 
 
 `Function LwFanSimple(freq As String, v As Double, P As Double, FanType As String)`
 
-![frmFanSimple.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmFanSimple.JPG)
+![frmFanSimple.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstFan.JPG)
 
 From Biess and Hansen, the overall Sound Power of a fan can be approximated by:
 
@@ -155,9 +155,9 @@ To estimate the sound levels from pumps, the estimator tool uses the method from
 
 The Pump estimator tool looks like this:
 
-![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPumpLw.JPG)
+![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPump.JPG)
 
-The corrections to derive sound pressure at 1 metre are as follows:
+The corrections to derive sound pressure at 1m are as follows:
 
 | Octave Band | 31.5 | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
