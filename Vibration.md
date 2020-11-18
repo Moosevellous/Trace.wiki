@@ -16,11 +16,14 @@ TBD
 
 TBD
 
-
-# ASHRAE Curves
+# Rating Curves
+## ASHRAE 
 
 TBD
 
+## AS2670
+
+TBD
 
 # Building Vibration
 
