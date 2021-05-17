@@ -45,17 +45,19 @@ The funcitons `SPLSUMIF` and `SPLAVIF` use conditional operators contained in a 
 | "<=" | Less Than or Equal To | 
 | ">" | Greater Than | 
 | "<" | Less Than | 
-| "*[wildcard]*" | Wildcard matching |
+| "\*[wildcard]\*" | Wildcard matching |
 
 Note that Wildcard uses the VBA function [InStr](https://trumpexcel.com/excel-vba-instr/) to find [wildcard] in the cell. 
 
 ### SPLSUMIF
 
-Logarithmically adds the cells from SumRange if the Condition is met (see [Conditionals](#Conditionals)
+Logarithmically adds the cells from SumRange if the Condition is met (see [Conditionals](#Conditionals)). Uses SumRange unless ConditionRange is provided.
 
 `Function SPLSUMIF(SumRange As Range, Condition As String, Optional ConditionRange As Variant)`
 
 ### SPLAVIF
+
+Logarithmically averages the cells from SumRange if the Condition is met (see [Conditionals](#Conditionals)). Uses SumRange unless ConditionRange is provided.
 
 `Function SPLAVIF(SumRange As Range, ConditionStr As String, Optional ConditionRange As Variant)`
 
@@ -63,9 +65,13 @@ Logarithmically adds the cells from SumRange if the Condition is met (see [Condi
 
 ## Wavelength
 
+Calculates the wavelength of the centre frequencies, based on the speed of sound and frequency in Hz.
+
 `Function GetWavelength(fstr As String, SoundSpeed As Long)`
 
 ## Speed of Sound
+
+Calculates the speed of sound in air, based on the temperature (temp) in Celcius or Kelvin.
 
 `Function GetSpeedOfSound(temp As Long, Optional IsKelvin As Boolean)`
 
@@ -76,15 +82,13 @@ Included as a part of the Wavelength function, not for each octave band. Functio
 | Gamma | 1.4 |
 | R | 287.1848 |
 
-Note that the variable for Temperature `temp` is assumed to be input as Celcius.
-
-`Function GetSpeedOfSound(temp As Long, Optional IsKelvin As Boolean)`
-
 ## Frequency Band Cutoff
 
 Calculates the frequency band cutoff values for octave and third octave filters according to [ANSI S1.11](https://law.resource.org/pub/us/cfr/ibr/002/ansi.s1.11.2004.pdf)
 
 `Function FrequencyBandCutoff(freq As String, Mode As String, Optional bandwidth As Double, Optional baseTen As Boolean)`
+
+This is the frequency where the filter crosses over the filter in the adjacent band. Sound energy measured at this frequency will be evenly distributed between the two filters.
 
 | Symbol | Operator | Formula |
 | --- | --- | --- |
