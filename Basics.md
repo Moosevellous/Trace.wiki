@@ -45,8 +45,13 @@ The funcitons `SPLSUMIF` and `SPLAVIF` use conditional operators contained in a 
 | "<=" | Less Than or Equal To | 
 | ">" | Greater Than | 
 | "<" | Less Than | 
+| "*[wildcard]*" | Wildcard matching |
+
+Note that Wildcard uses the VBA function [InStr](https://trumpexcel.com/excel-vba-instr/) to find [wildcard] in the cell. 
 
 ### SPLSUMIF
+
+Logarithmically adds the cells from SumRange if the Condition is met (see [Conditionals](# Conditionals)
 
 `Function SPLSUMIF(SumRange As Range, Condition As String, Optional ConditionRange As Variant)`
 
