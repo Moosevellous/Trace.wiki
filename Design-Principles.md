@@ -11,4 +11,4 @@ The following applies to the development of Trace. These should provide guidance
 - All sheets are to have a standard header block layout.
 - User input elements are to be clearly denoted by the Trace Input Style.
 
-Read more about (Trace Styles)[https://github.com/Moosevellous/Trace/wiki/Format---Style]
+Read more about [Trace Styles](https://github.com/Moosevellous/Trace/wiki/Format---Style).
