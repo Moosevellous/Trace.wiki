@@ -1,16 +1,20 @@
 # Convert Units
 
-TBD
-
 ## dB to Linear
 
-TBD
+Converts logarithmic (dB) units to linear units (mm/s) according to the equation:
 
+`v = "=" & v0*10^(dB/20)`
+
+Set to convert the row above the selected row by default.
 
 ## Linear to dB
 
-TBD
+Converts linear units (mm/s) to logarithmic (dB) units according to the equation:
 
+`dB=20*log(v/vref)`
+
+Set to convert the row above the selected row by default.
 
 ## Accel/Vel/Disp Convert
 
