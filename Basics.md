@@ -51,7 +51,7 @@ Note that Wildcard uses the VBA function [InStr](https://trumpexcel.com/excel-vb
 
 ### SPLSUMIF
 
-Logarithmically adds the cells from SumRange if the Condition is met (see [Conditionals](# Conditionals)
+Logarithmically adds the cells from SumRange if the Condition is met (see [Conditionals](#Conditionals)
 
 `Function SPLSUMIF(SumRange As Range, Condition As String, Optional ConditionRange As Variant)`
 
