@@ -13,8 +13,15 @@ Fills in Date and Engineer initials using the user name of the computer and inte
 
 <a href="#">[Back to top]</a>
 
-# Clear header block
+## Clear header block
 Clears the cells in the header block of their values.
+
+<a href="#">[Back to top]</a>
+
+# Options Analysis
+Compares all the options from two sets of variables and saves the result to a destination range. 
+
+Hint: Use the [Row Reference](https://github.com/Moosevellous/Trace/wiki/Row-Functions#row-reference) function to set up the data validation, then select these ranges as your variables.  
 
 <a href="#">[Back to top]</a>
 
