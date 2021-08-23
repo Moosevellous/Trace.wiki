@@ -94,3 +94,11 @@ This is the frequency where the filter crosses over the filter in the adjacent b
 | --- | --- | --- |
 | "upper" | upper cutoff frequency | `fm * G ^ (1 / (2 * bandwidth))` |
 | "lower" | Greater Than or Equal To | `fm * G ^ (-1 / (2 * bandwidth))` |
+
+## Mass-air-mass Calculator
+
+Calculates the mass-air-mass resonance of a two leaf system, based on the surface density of the leaves and the cavity spacing.
+
+`Function MassAirMass(m1 As Double, m2 As Double, CavitySpace As Double, Optional vAirTemp As Variant)`
+
+![Mass-Air-Mass Form](https://github.com/Moosevellous/Trace/blob/master/img/frmMAM.JPG)
