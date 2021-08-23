@@ -183,7 +183,7 @@ Inserts the difference in distance attenuation from the ratio of distances of po
 
 ## Ratio (line)
 
-Inserts the difference in distance attenuation from the ratio of distances of point sources
+Inserts the difference in distance attenuation from the ratio of distances of line sources
 
 `=10*LOG(r1/r2)`
 
