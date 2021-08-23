@@ -22,6 +22,10 @@ _...TraceRootFolder\Standard Calc Sheets_
 
 Standard Calc sheets are not currently included in the latest Trace build. But you could imagine creating sheets for things like this:
 
+<details>
+<summary>
+Table of hypothetical Standard Calc Sheets
+</summary>
 
 | CODE | Name                               | Description                                                                                                                       |
 |------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
@@ -39,6 +43,8 @@ Standard Calc sheets are not currently included in the latest Trace build. But y
 | SII  | Sound Insulation - Impact          | Calculates LnTw for floor/ceiling systems   |
 | SSI  | Simple Spring Isolation Calculator | Checks transmissibility of springs - no damping  |
 | JIS  | SPL to SWL (JIS method)            | Converts FCU SPLs to   SWL reverse engineered paths and some assumptions (ROUGH) |
+
+</details>
 
 # Other
 
