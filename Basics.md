@@ -20,6 +20,8 @@ Inserts formulas for logarithmic addition of values using the formula:
 
 `Public Function SPLSUM(ParamArray rng1() As Variant) As Variant`
 
+<a href="#">[Back to top]</a>
+
 ## SPLAV
 
 Inserts formulas for logarithmic average of values using the formula:
@@ -30,6 +32,8 @@ Inserts formulas for logarithmic average of values using the formula:
 
 `Public Function SPLAV(ParamArray rng1() As Variant) As Variant`
 
+<a href="#">[Back to top]</a>
+
 ## SPLMINUS
 
 Inserts formulas for logarithmic subtraction of values using the formula:
@@ -37,6 +41,7 @@ Inserts formulas for logarithmic subtraction of values using the formula:
 `SPLMINUS=10*LOG(10^(SPL1/10) - 10^(SPL2/10))`
 
 `Public Function SPLMINUS(SPLtotal As Double, SPL2 As Double) As Variant`
+
 
 Note that only two values are accepted for `SPLMINUS`, as opposed to `SPLSUM` and `SPLAV`, which accept Range inputs.
 
