@@ -42,8 +42,9 @@ Inserts formulas for logarithmic subtraction of values using the formula:
 
 `Public Function SPLMINUS(SPLtotal As Double, SPL2 As Double) As Variant`
 
-
 Note that only two values are accepted for `SPLMINUS`, as opposed to `SPLSUM` and `SPLAV`, which accept Range inputs.
+
+<a href="#">[Back to top]</a>
 
 # Conditionals
 
@@ -66,11 +67,15 @@ Logarithmically adds the cells from SumRange if the Condition is met (see [Condi
 
 `Function SPLSUMIF(SumRange As Range, Condition As String, Optional ConditionRange As Variant)`
 
+<a href="#">[Back to top]</a>
+
 ### SPLAVIF
 
 Logarithmically averages the cells from SumRange if the Condition is met (see [Conditionals](#Conditionals)). Uses SumRange unless ConditionRange is provided.
 
 `Function SPLAVIF(SumRange As Range, ConditionStr As String, Optional ConditionRange As Variant)`
+
+<a href="#">[Back to top]</a>
 
 # Misc. 
 
@@ -79,6 +84,8 @@ Logarithmically averages the cells from SumRange if the Condition is met (see [C
 Calculates the wavelength of the centre frequencies, based on the speed of sound and frequency in Hz.
 
 `Function GetWavelength(fstr As String, SoundSpeed As Long)`
+
+<a href="#">[Back to top]</a>
 
 ## Speed of Sound
 
@@ -93,6 +100,8 @@ Included as a part of the Wavelength function, not for each octave band. Functio
 | Gamma | 1.4 |
 | R | 287.1848 |
 
+<a href="#">[Back to top]</a>
+
 ## Frequency Band Cutoff
 
 Calculates the frequency band cutoff values for octave and third octave filters according to [ANSI S1.11](https://law.resource.org/pub/us/cfr/ibr/002/ansi.s1.11.2004.pdf)
@@ -106,6 +115,8 @@ This is the frequency where the filter crosses over the filter in the adjacent b
 | "upper" | upper cutoff frequency | `fm * G ^ (1 / (2 * bandwidth))` |
 | "lower" | Greater Than or Equal To | `fm * G ^ (-1 / (2 * bandwidth))` |
 
+<a href="#">[Back to top]</a>
+
 ## Mass-air-mass Calculator
 
 Calculates the mass-air-mass resonance of a two leaf system, based on the surface density of the leaves and the cavity spacing.
@@ -113,3 +124,5 @@ Calculates the mass-air-mass resonance of a two leaf system, based on the surfac
 `Function MassAirMass(m1 As Double, m2 As Double, CavitySpace As Double, Optional vAirTemp As Variant)`
 
 ![Mass-Air-Mass Form](https://github.com/Moosevellous/Trace/blob/master/img/frmMAM.JPG)
+
+<a href="#">[Back to top]</a>
