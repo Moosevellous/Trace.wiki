@@ -175,9 +175,17 @@ It should be noted that while the above equation looks intimidating, at large di
 
 ## Ratio
 
-Inserts the difference in distance attenuation from the ratio of distances.
+## Ratio (point)
 
-`=20*LOG($N10/$O10)`
+Inserts the difference in distance attenuation from the ratio of distances of point sources
+
+`=20*LOG(r1/r2)`
+
+## Ratio (line)
+
+Inserts the difference in distance attenuation from the ratio of distances of point sources
+
+`=10*LOG(r1/r2)`
 
 <a href="#">[Back to top]</a>
 
