@@ -1,3 +1,9 @@
+|Go to...| 
+|:--- |
+| [SPLSUM](https://github.com/Moosevellous/Trace/wiki/Basics#splsum) <br> [SPLAV](https://github.com/Moosevellous/Trace/wiki/Basics#splav)  <br> [SPLMINUS](https://github.com/Moosevellous/Trace/wiki/Basics#splminus)   <br> [SPLSUMIF](https://github.com/Moosevellous/Trace/wiki/Basics#splsumif)  <br> [SPLAVIF](https://github.com/Moosevellous/Trace/wiki/Basics#splavif) | 
+| Misc. <br> [Wavelength](https://github.com/Moosevellous/Trace/wiki/Basics#wavelength) <br> [Speed of Sound](https://github.com/Moosevellous/Trace/wiki/Basics#speed-of-sound) <br> [Frequency Band Cutoff](https://github.com/Moosevellous/Trace/wiki/Basics#frequency-band-cutoff) <br> [Mass-Air-Mass Calculator](https://github.com/Moosevellous/Trace/wiki/Basics#mass-air-mass-calculator) |
+
+
 All buttons in the Basics group call the same form, which looks like this:
 
 ![Basics Form](https://github.com/Moosevellous/Trace/blob/master/img/frmBasics.JPG)
