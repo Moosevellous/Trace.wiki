@@ -597,8 +597,8 @@ The NEBB method calls one of the following functions:
 
 ### Silencer
 
-![Fantech Regen](https://github.com/Moosevellous/Trace/blob/master/img/FantechRegen.JPG)
+Calculates regenerated noise from splitter-silencers from two manufacturers. 
 
-![NAP Regen](https://github.com/Moosevellous/Trace/blob/master/img/NAPregen.JPG)
+![Silencer Regen](https://github.com/Moosevellous/Trace/blob/master/img/SilencerRegen.JPG)
 
 <a href="#">[Back to top]</a>
