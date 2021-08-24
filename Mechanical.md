@@ -1,17 +1,7 @@
 |Go to... |
 |:--- |
-|[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#solid-duct) <br> 
-[Flex Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#flex-duct) <br> 
-[End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Mechanical#end-reflection-loss-erl) <br> 
-[Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Mechanical#elbow--bend) <br>
-[Duct Split](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-split) <br>
-[Silencer](https://github.com/Moosevellous/Trace/wiki/Mechanical#silencer) <br>
-[Louvres](https://github.com/Moosevellous/Trace/wiki/Mechanical#acoustic-louvres)  <br> 
-[Plenum](https://github.com/Moosevellous/Trace/wiki/Mechanical#plenum) <br> 
-[Duct Breakout](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-breakout) <br> 
-[Duct Break-in](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-break-in) <br> 
-[Duct Directivity](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-directivity) |
-[Regenerated Noise](https://github.com/Moosevellous/Trace/wiki/Mechanical#regenerated-noise) <br>
+|[Solid Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#solid-duct) <br> [Flex Duct](https://github.com/Moosevellous/Trace/wiki/Mechanical#flex-duct) <br> [End Reflection Loss](https://github.com/Moosevellous/Trace/wiki/Mechanical#end-reflection-loss-erl) <br> [Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Mechanical#elbow--bend) <br> [Duct Split](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-split) <br> [Silencer](https://github.com/Moosevellous/Trace/wiki/Mechanical#silencer) <br> [Duct Directivity](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-directivity) <br> [Louvres](https://github.com/Moosevellous/Trace/wiki/Mechanical#acoustic-louvres)  <br> [Plenum](https://github.com/Moosevellous/Trace/wiki/Mechanical#plenum) <br> [Duct Breakout](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-breakout) <br> [Duct Break-in](https://github.com/Moosevellous/Trace/wiki/Mechanical#duct-break-in) | 
+Regenerated noise <br> [Dampers](https://github.com/Moosevellous/Trace/wiki/Mechanical#damper) <br> [Elbow/Bend](https://github.com/Moosevellous/Trace/wiki/Mechanical#elbowbend) <br> [Silencers](https://github.com/Moosevellous/Trace/wiki/Mechanical#silencer-1) <br> |
 
 # Mech Elements
 
@@ -441,64 +431,6 @@ The values are into the sheet, including a comment containing the length and ope
 
 <a href="#">[Back to top]</a>
 
-## Plenum
-
-TBC
-
-<a href="#">[Back to top]</a>
-
-## Duct Breakout
-
-`Function GetDuctBreakout(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
-
-This function uses the NEBB method to calculate sound breakout from a duct, based on the duct dimensions and duct wall properties.
-
-![BreakoutDiagram.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutDiagram.JPG)
-
-For rectangular ducts, the transmission loss for breakout is divided into regions by frequency: a region where plane mode transmission within the duct is dominant; and a region where multimode transmission is dominant as shown here:
-
-![BreakoutGraph.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutGraph.JPG)
-
-If plane mode predominates, TLout is:
-
-`TLout = 10 * Application.WorksheetFunction.Log10((f * (SurfaceMass ^ 2)) / (w + H)) + 17`
-
-While in multi-mode, TLout is:
-
-`TLout = 20 * Application.WorksheetFunction.Log10(f * SurfaceMass) – 45`
-
-However, TLout must be no greater than 45 dB:
-
-`If TLout > 45 Then TLout = 45`
-
-In addition, when the fundamental wall resonance is below the frequency range of interest or the minimum transmission loss is dependent on duct dimensions, minimum TLout is:
-
-`TLoutMin = 10 * Application.WorksheetFunction.Log10(2 * L * 1000 * ((1 / w) + (1 / H)))`
-
-## Duct Break-in
-
-`Function GetDuctBreakIn(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
-
-Break-in is a phenomenon that covers the transmission of sound energy into a duct through the duct walls from the space outside the duct.
-
-<img src="https://github.com/ianmichaelvillanueva/WikiHelp/blob/master/Breakin%20concept.png" width = 600>
-
-The break-in transmission loss is divided in two regions separated by the frequency for the lowest acoustic cross-mode in the duct or the cutoff frequency.
-
-If the frequency ≤ cutoff frequency, TLin is the larger value of the following equation:
-
-`TLin_a = TLout - 4 - (10 * Application.WorksheetFunction.Log(a / b)) + (20 * Application.WorksheetFunction.Log(f / f1))`
-
-`TLin_b = 10 * Application.WorksheetFunction.Log((L * 1000) * ((1 / a) + (1 / b)))`
-
-In case, the frequency > cutoff frequency, TLin is:
-
-`TLin1 = TLout - 3`
-
-The sound power being transmitted from the exterior of the duct will depend on the type of sound field present in the space.
-
-<a href="#">[Back to top]</a>
-
 ## Duct Directivity
 
 `Function DuctDirLoss2(freq As String, angle As Double, diameter As Double)`
@@ -558,6 +490,66 @@ Directivity loss vs angle and frequency for various duct diameters
 </details>
 
 <a href="#">[Back to top]</a>
+
+## Plenum
+
+TBC
+
+<a href="#">[Back to top]</a>
+
+## Duct Breakout
+
+`Function GetDuctBreakout(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
+
+This function uses the NEBB method to calculate sound breakout from a duct, based on the duct dimensions and duct wall properties.
+
+![BreakoutDiagram.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutDiagram.JPG)
+
+For rectangular ducts, the transmission loss for breakout is divided into regions by frequency: a region where plane mode transmission within the duct is dominant; and a region where multimode transmission is dominant as shown here:
+
+![BreakoutGraph.JPG](https://github.com/Moosevellous/Trace/blob/master/img/BreakoutGraph.JPG)
+
+If plane mode predominates, TLout is:
+
+`TLout = 10 * Application.WorksheetFunction.Log10((f * (SurfaceMass ^ 2)) / (w + H)) + 17`
+
+While in multi-mode, TLout is:
+
+`TLout = 20 * Application.WorksheetFunction.Log10(f * SurfaceMass) – 45`
+
+However, TLout must be no greater than 45 dB:
+
+`If TLout > 45 Then TLout = 45`
+
+In addition, when the fundamental wall resonance is below the frequency range of interest or the minimum transmission loss is dependent on duct dimensions, minimum TLout is:
+
+`TLoutMin = 10 * Application.WorksheetFunction.Log10(2 * L * 1000 * ((1 / w) + (1 / H)))`
+
+## Duct Break-in
+
+`Function GetDuctBreakIn(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
+
+Break-in is a phenomenon that covers the transmission of sound energy into a duct through the duct walls from the space outside the duct.
+
+<img src="https://github.com/ianmichaelvillanueva/WikiHelp/blob/master/Breakin%20concept.png" width = 600>
+
+The break-in transmission loss is divided in two regions separated by the frequency for the lowest acoustic cross-mode in the duct or the cutoff frequency.
+
+If the frequency ≤ cutoff frequency, TLin is the larger value of the following equation:
+
+`TLin_a = TLout - 4 - (10 * Application.WorksheetFunction.Log(a / b)) + (20 * Application.WorksheetFunction.Log(f / f1))`
+
+`TLin_b = 10 * Application.WorksheetFunction.Log((L * 1000) * ((1 / a) + (1 / b)))`
+
+In case, the frequency > cutoff frequency, TLin is:
+
+`TLin1 = TLout - 3`
+
+The sound power being transmitted from the exterior of the duct will depend on the type of sound field present in the space.
+
+<a href="#">[Back to top]</a>
+
+
 
 ## Regenerated noise
 
