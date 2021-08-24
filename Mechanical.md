@@ -557,6 +557,7 @@ Directivity loss vs angle and frequency for various duct diameters
 
 </details>
 
+<a href="#">[Back to top]</a>
 
 ## Regenerated noise
 
@@ -575,6 +576,8 @@ The NEBB method calls the following function:
 
 The ASHRAE method looks up spectra from the source document for different air velocities.
 
+<a href="#">[Back to top]</a>
+
 ### Elbow/bend
 
 Calculates regenerated noise from Elbows/Bends using the following methods:
@@ -589,6 +592,8 @@ The NEBB method calls one of the following functions:
 `Function ElbowWithVanesRegen_NEBB(fstr As String, FlowRate As Double, dP As Double, DuctWidth As Double, DuctHeight As Double, CordLength As Double, numVanes As Integer, Optional mCubedPerSecond As Boolean)`
 
 `Function ElbowOrJunctionRegen_NEBB(fstr As String, FlowRate As Double, IsMainCircular As Boolean, DuctWidth As Double, DuctHeight As Double, BranchFlowRate As Double, IsBranchCircular As Boolean, DuctBranchWidth As Double, DuctBranchHeight As Double, Radius As Double, IsTurbulent As Boolean, JunctionType As Integer, BranchRegen As Boolean, Optional mCubedPerSecond As Boolean)`
+
+<a href="#">[Back to top]</a>
 
 ### Silencer
 
