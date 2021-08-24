@@ -556,6 +556,40 @@ Directivity loss vs angle and frequency for various duct diameters
 
 ## Regenerated noise
 
-TBC
+### Damper
+
+Calculates regenerated noise from Dampers using the following methods:
+
+- NEBB 
+- ASHRAE
+
+![Damper Regen](https://github.com/Moosevellous/Trace/blob/master/img/frmDamperRegen.JPG)
+
+The NEBB method calls the following function:
+
+`DamperRegen_NEBB(fstr As String, FlowRate As Double, PressureLoss As Double, DuctHeight As Double, DuctWidth As Double, MultiBlade As Boolean, Optional mCubedPerSecond As Boolean)`
+
+The ASHRAE method looks up spectra from the source document for different air velocities.
+
+### Elbow/bend
+
+Calculates regenerated noise from Elbows/Bends using the following methods:
+
+- NEBB 
+- ASHRAE
+
+![Damper Regen](https://github.com/Moosevellous/Trace/blob/master/img/frmElbowRegen.JPG)
+
+The NEBB method calls one of the following functions:
+
+`Function ElbowWithVanesRegen_NEBB(fstr As String, FlowRate As Double, dP As Double, DuctWidth As Double, DuctHeight As Double, CordLength As Double, numVanes As Integer, Optional mCubedPerSecond As Boolean)`
+
+`Function ElbowOrJunctionRegen_NEBB(fstr As String, FlowRate As Double, IsMainCircular As Boolean, DuctWidth As Double, DuctHeight As Double, BranchFlowRate As Double, IsBranchCircular As Boolean, DuctBranchWidth As Double, DuctBranchHeight As Double, Radius As Double, IsTurbulent As Boolean, JunctionType As Integer, BranchRegen As Boolean, Optional mCubedPerSecond As Boolean)`
+
+### Silencer
+
+![Fantech Regen](https://github.com/Moosevellous/Trace/blob/master/img/FantechRegen.JPG)
+
+![NAP Regen](https://github.com/Moosevellous/Trace/blob/master/img/NAPregen.JPG)
 
 <a href="#">[Back to top]</a>
