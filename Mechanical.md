@@ -53,6 +53,8 @@ for 500Hz octave band and above, if `PonA<10`
 
 The value returned is then the sum of the insertion loss and additional attenuation. The maximum allowable value returned is -40dB.
 
+<a href="#">[Back to top]</a>
+
 ### ASHRAE Table
 
 `Function GetASHRAEDuct(freq As String, H As Long, w As Long, DuctType As String, Length As Double)`
@@ -385,8 +387,6 @@ When sound traveling in a duct encounters a junction, the sound power contained 
 | 0.16 | 8 | | 0.016 | 18 |
 | 0.12 | 9 | | 0.012 | 19 |
 
-
-
 <a href="#">[Back to top]</a>
 
 ## Silencer
@@ -394,7 +394,6 @@ When sound traveling in a duct encounters a junction, the sound power contained 
 Silencers are special ducts with perforated sound absorptive linings, containing elements to channel the air. These elements are known as 'splitters' or 'pods'. Silencers are designed to reduce noise travelling down ducts, but may also be used to reduce sound transmitted between spaces, also known as *crosstalk*.
 
 ![RectSilencer.png](https://github.com/Moosevellous/Trace/blob/master/img/RectSilencer.png) ![CircSilencer.png](https://github.com/Moosevellous/Trace/blob/master/img/CircSilencer.png) 
-
 
 The splitters or pods reduce the cross-sectional area (open area) of the duct, thereby inducing a static pressure on the system. Silencers typically come in both rectangular and circular cross sections, varying lengths, and varying open face areas. A smaller open area results in a larger static pressure on the system, and vice versa. 
 
@@ -446,6 +445,8 @@ The values are into the sheet, including a comment containing the length and ope
 
 TBC
 
+<a href="#">[Back to top]</a>
+
 ## Duct Breakout
 
 `Function GetDuctBreakout(freq As String, H As Single, w As Single, L As Single, MaterialDensity As Single, DuctWallThickness As Single)`
@@ -495,6 +496,8 @@ In case, the frequency > cutoff frequency, TLin is:
 `TLin1 = TLout - 3`
 
 The sound power being transmitted from the exterior of the duct will depend on the type of sound field present in the space.
+
+<a href="#">[Back to top]</a>
 
 ## Duct Directivity
 
@@ -553,6 +556,7 @@ Directivity loss vs angle and frequency for various duct diameters
 | 914         |165       |-6     |-11     |-20     |-20     |-22      |-27      |-29      |-38      |
 
 </details>
+
 
 ## Regenerated noise
 
