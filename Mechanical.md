@@ -493,7 +493,33 @@ Directivity loss vs angle and frequency for various duct diameters
 
 ## Plenum
 
-TBC
+Calculates loss through a plenum, according to ASHRAE method. 
+
+`Function PlenumLoss_ASHRAE(fstr As String, L As Long, W As Long, H As Long, DuctInL As Single, DuctInW As Single, DuctOutL As Single, DuctOutW As Single, Q As Integer, r_h As Long, r_v As Long, PlenumLiningType As String, UnlinedType As String, WallEffect As String, applyElbowEffect As Boolean, Optional OneThirdsMode As Boolean)`
+
+![Plenum Form](https://github.com/Moosevellous/Trace/blob/master/img/frmPlenum.JPG)
+
+The method is quite complex and includes several lookup tables within the reference document. Implementation has been in one third octave bands, which resolve down to octave bands. The general structure of the calculation is:
+
+* Convert input units into metres
+* Calculate cutoff frequency `f_co`
+* Calculate Surface Area `Stotal` and Volume `PlenumVolume`
+* Calculate distance from inlet to outlet `R`
+* Apply Angle Effect `AngleEffect`
+* Apply Wall Effect `W_e`
+
+Below the cutoff frequency:
+
+`Min((A_f * Stotal) + W_e + AngleEffect, 20)`
+
+Above the cutoff frequency:
+
+`(b * (((OutletArea * Q / (4 * PI * (R ^ 2))) + AbsorptionArea(A_index)) ^ n) + AngleEffect)`
+
+where
+b = 3.505
+n = -0.359
+from ASHRAE
 
 <a href="#">[Back to top]</a>
 
