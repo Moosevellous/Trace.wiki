@@ -617,6 +617,6 @@ The NEBB method calls one of the following functions:
 
 Calculates regenerated noise from splitter-silencers from two manufacturers. 
 
-![Silencer Regen](https://github.com/Moosevellous/Trace/blob/master/img/SilencerRegen.JPG)
+![Silencer Regen](https://github.com/Moosevellous/Trace/blob/master/img/frmSilencerRegen.JPG)
 
 <a href="#">[Back to top]</a>
