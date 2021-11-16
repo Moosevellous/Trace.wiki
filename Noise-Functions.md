@@ -9,7 +9,7 @@
 | Room Loss <br> [Classic](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#classic) <br> [RT Method](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#rt-method) <br> [Room Constant](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-constant) |
 |[Direct Reverberant Sum](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#direct--reverberant-sum)|
 
-# Air Absorption
+# Air Absorption _(legacy)_
 
 `Private Function AirAbsorb(freq As String, Distance As Integer, temp As Integer)`
 
@@ -25,17 +25,25 @@ Absorption is assumed to be a loss and is therefore input as a negative value.
 
 # ISO 9613-2
 
-The ISO 9613-2 is an engineering method that predicts the propagation of sound outdoors. The factors taken into account while calculating the attenuation of sound are:
+The ISO 9613-2 is an engineering method that predicts the propagation of sound outdoors. The underlying method is that:
+
+SPL = SWL + Directivity - Attenuation
+
+where:
+
+Attenuation = A<sub>div</sub> + A<sub>atm</sub> + A<sub>gr</sub> + A<sub>bar</sub>
+
+These attenuation factors are:
 * Geometrical divergence (A<sub>div</sub>)
-* Atmospheric Absorption (A<sub>atm</sub>)
-* Ground Effect (A<sub>gr</sub>)
-* Screening by Obstacles (Barrier effect) (A<sub>bar</sub>)
+* Atmospheric absorption (A<sub>atm</sub>)
+* Ground effect (A<sub>gr</sub>)
+* Screening by obstacles (barrier effect) (A<sub>bar</sub>)
 
-These tools are written to be in accordance with the ISO 9613-2 standard, which provides a full detailed explanation of all the variables and calculations. 
+These methods are written to be in accordance with ISO 9613-2:1996, which provides a full detailed explanation of all the variables and calculations. 
 
-Also, as attenuations are all losses, the values are presented as negative values. The form that is used for ISO 9613-2 calculations can be seen below:
+Attenuation is presented as negative values. The form that is used for ISO 9613-2 calculations can be seen below:
 
-**image of the form**
+![ISO9613 form](https://github.com/Moosevellous/Trace/blob/master/img/frmISO9613.JPG)
 
 ## Geometric divergence(A<sub>div</sub>)
 
@@ -47,7 +55,7 @@ The attenuation due to geometric divergence is calculated using the formula
 
 `ISO9613_Adiv = -20 *Log(Distance / D_ref) + 11`
 
-Where `Distance` is the distance between the source and the reciever and `D_ref` is the reference distance which is defined as 1 m. 
+Where `Distance` is the distance between the source and the receiver and `D_ref` is the reference distance which is defined as 1 m. 
 
 ![Distance Spreading Diagram](https://i.imgur.com/F3QgUeb.jpg)
 
@@ -59,11 +67,14 @@ Where `Distance` is the distance between the source and the reciever and `D_ref`
 
 This function calculates the attenuation of sound due to atmospheric absorption. The attenuation is calculated using the following formula :
 
-A<sub>atm</sub>=($\alpha$*d)/1000
+A<sub>atm</sub>=(αd)/1000
 
-where `Distance` is the distance of propagation of the sound in metres and $\alpha$ is the atmospheric attenuation coefficient in decibels per kilometre which is obtained from the table below:
+where 
 
-| Temperature ( <sup>$\circ$</sup> C ) | Relative Humidity % |$\alpha$ at 63Hz (dB/m)    |$\alpha$ at 125Hz (dB/m)    |$\alpha$ at 250Hz (dB/m)    |$\alpha$ at 500Hz (dB/m)    |$\alpha$ at 1000Hz (dB/m)    |$\alpha$ at 2000Hz (dB/m) |$\alpha$ at 4000Hz (dB/m) |$\alpha$ at 8000Hz (dB/m) |
+`Distance` is the distance of propagation of the sound in metres 
+α is the atmospheric attenuation coefficient in decibels per kilometre which is obtained from the table below:
+
+| Temperature (degrees C) | Relative Humidity % |α at 63Hz (dB/m)    |α at 125Hz (dB/m)    |α at 250Hz (dB/m)    |α at 500Hz (dB/m)    |α at 1000Hz (dB/m)    |α at 2000Hz (dB/m) |α at 4000Hz (dB/m) |α at 8000Hz (dB/m) |
 | ----------- | ----------------- | --- | --- | --- | --- | --- | -------- | -------- | -------- |
 |   10          | 70                  |0.1     |0.4     |1.0     |1.9     |3.7     |9.7          | 32.8         |117          |
 | 20            | 70                  |  0.1   |0.3     |1.1     | 2.8    |5.0     |9.0          |22.9          |76.6          |
@@ -81,9 +92,9 @@ where `Distance` is the distance of propagation of the sound in metres and $\alp
 
 This function calculates the attenuation of sound due to reflections from the ground surface interfering with the direct propagation of sound from the source to the reciever.
  
-* `SourceHeight` and `RecieverHeight` are the heights of the source and the reciever from the ground respectively.
-* `dp` is the distance between the source and the reciever.
-* `Gsrc`,`Grec`,`Gmid` are the ground factors at the source, reciever and the region as shown below 
+* `SourceHeight` and `RecieverHeight` are the heights of the source and the receiver from the ground respectively.
+* `dp` is the distance between the source and the receiver.
+* `Gsrc`,`Grec`,`Gmid` are the ground factors at the source, receiver and the region as shown below 
 
 ![Ground Absorption Diagram](https://i.imgur.com/IMs3TSA.jpg)
 
@@ -93,11 +104,11 @@ The Ground factor **G** varies according to the acoustical properties of the gro
 * G=1 for porous ground
 * 0<G<1 for ground having a mixed composition
 
-The Ground attenuation A<sub>gr</sub> is calulated as:
+The Ground attenuation A<sub>gr</sub> is calculated as:
 
 A<sub>gr</sub>=A<sub>s</sub>+A<sub>r</sub>+A<sub>m</sub>
 
-Where A<sub>s</sub>,A<sub>r</sub>,A<sub>m</sub> are the attenuation at the source,reciever and the the region between them respectively. Please refer to the *ISO 9613-2* standard to understand how A<sub>s</sub>,A<sub>r</sub> and A<sub>m</sub> are calculated.
+Where A<sub>s</sub>,A<sub>r</sub>,A<sub>m</sub> are the attenuation at the source, receiver and the the region between them respectively. Please refer to the *ISO 9613-2* standard to understand how A<sub>s</sub>,A<sub>r</sub> and A<sub>m</sub> are calculated.
 
 <a href="#">[Back to top]</a>
 
@@ -109,8 +120,8 @@ Where A<sub>s</sub>,A<sub>r</sub>,A<sub>m</sub> are the attenuation at the sourc
 This function calculates the attenuation of sound due to screening of objects such as barriers or buildings. An object can be considered as a screening barrier if:
 
 *  The surface density is at least 10kg/m<sup>2</sup>
-*  The object has a closed surface withot large cracks or gaps
-*  The difference in distance between the source and the reciever from an edge of the barrier is greater than the wavelength under consideration
+*  The object has a closed surface without large cracks or gaps
+*  The difference in distance between the source and the receiver from an edge of the barrier is greater than the wavelength under consideration
 
 The input needed from the user are depicted in the diagrams below:
  ![](https://i.imgur.com/AuDLAnj.jpg)
@@ -128,7 +139,7 @@ D<sub>z</sub>=10 x Log[3+(C<sub>2</sub>/$\lambda$) C<sub>3</sub> z K<sub>met</su
 
 where:
 
-* C<sub>2</sub>=40 if ground reflections ar taken into account otherwise it is considered as 20
+* C<sub>2</sub>=40 if ground reflections are taken into account otherwise it is considered as 20
 * C<sub>3</sub> =1 for single diffraction and 
 C<sub>3</sub>= [1+(5$\lambda$/e)<sup>2</sup>]/[(1/3)+(5$\lambda$/e)<sup>2</sup>] for the case of double diffraction
 * $\lambda$ is the wavelength of sound at the nominal midband frequency of the octave band in metres
