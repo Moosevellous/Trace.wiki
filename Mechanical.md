@@ -545,8 +545,53 @@ The method is quite complex and includes several lookup tables within the refere
 * Calculate cutoff frequency `f_co`
 * Calculate Surface Area `Stotal` and Volume `PlenumVolume`
 * Calculate distance from inlet to outlet `R`
-* Apply Angle Effect `AngleEffect`
+* Apply Offset Angle Effect `AngleEffect`
 * Apply Wall Effect `W_e`
+
+### Cutoff Frequency 
+
+The cutoff frequency  is the frequency above which plane waves no longer propagate  in a duct. It is a function of diameter of the round duct or the larger cross-sectional dimension of rectangular duct and is given by:
+
+`f_co= SpeedofSound / 2 * Largest dimension of the duct` (for rectangular ducts)
+
+or
+
+`f_co= 0.586*(SpeedofSound / diameter of the duct` (for round ducts)
+
+### Offset Angle Effect
+ 
+The offset angle effect is calculated using a lookup table by comparing the offset angle between the inlet and the outlet of the plenum and the frequency of consideration. The lookup table varies for f ≤ f_co and f ≥ f_co. The function below returns the values from a lookup table.
+
+`Function PlenumOAE(f_input As Double, f_co As Double, Angle_input As Single)`
+
+The lookup tables are as follows:
+
+#### f ≤ fco      
+
+| Band, Hz     | 50   | 63 | 80 | 100 | 125 | 160 | 200 | 250 | 315 | 400 | 500 | 630 |
+|--------------|------|----|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| 0.0 degrees  | 0    | 0  | 0  | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | N/A |
+| 15.0 degrees | 0    | 0  | 0  | 1   | 1   | 0   | 0   | 1   | 4   | 2   | 1   | N/A |
+| 22.5 degrees | 0    | 0  | -1 | 0   | 0   | -1  | -1  | 2   | 6   | 4   | 3   | N/A |
+| 30.0 degrees | 0    | 0  | -3 | -2  | -2  | -2  | -2  | 3   | 8   | 6   | 6   | N/A |
+| 37.5 degrees | 0    | 0  | -4 | -3  | -4  | -3  | -3  | 5   | 10  | 9   | 10  | N/A |
+| 45.0 degrees | 0    | 0  | -6 | -6  | -6  | -4  | -5  | 7   | 14  | 13  | 15  | N/A |
+
+#### f > fco      |
+
+| Band, Hz     | 160   | 200 | 250 | 315 | 400 | 500 | 630 | 800 | 1000 | 1.25k | 1.6k | 2k | 2.5k | 3.15k | 4k | 5k 
+|--------------|-------|-----|-----|-----|-----|-----|-----|-----|------|-------|------|----|------|-------|----|----|
+| 0.0 degrees  | N/A   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0    | 0     | 0    | 0  | 0    | 0     | 0  | 0  |
+| 15.0 degrees | N/A   | 1   | 2   | 1   | 1   | 0   | 1   | 1   | 1    | 0     | 0    | 1  | 1    | 0     | 0  | 0  |
+| 22.5 degrees | N/A   | 4   | 4   | 2   | 2   | 1   | 2   | 2   | 2    | 2     | 1    | 2  | 2    | 2     | 2  | 3  |
+| 30.0 degrees | N/A   | 9   | 8   | 3   | 3   | 2   | 3   | 2   | 4    | 4     | 1    | 4  | 3    | 4     | 5  | 6  |
+| 37.5 degrees | N/A   | 14  | 13  | 4   | 4   | 4   | 5   | 3   | 6    | 6     | 2    | 7  | 5    | 6     | 8  | 10 |
+| 45.0 degrees | N/A   | 20  | 19  | 5   | 6   | 5   | 7   | 3   | 9    | 9     | 3    | 10 | 8    | 9     | 12 | 15 |
+
+### Wall Effect
+The wall effect considers low frequency characteristics of Plenum Transmission Loss(50Hz to 500Hz).  The function to calculate the wall effect takes in frequency as the parameter and applies the values from the lookup table depending on the wall type.
+
+### Transmission Loss
 
 Below the cutoff frequency:
 
@@ -557,9 +602,9 @@ Above the cutoff frequency:
 `(b * (((OutletArea * Q / (4 * PI * (R ^ 2))) + AbsorptionArea(A_index)) ^ n) + AngleEffect)`
 
 where
-b = 3.505
-n = -0.359
-from ASHRAE
+
+`b = 3.505`
+`n = -0.359`
 
 <a href="#">[Back to top]</a>
 
