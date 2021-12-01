@@ -545,6 +545,7 @@ The method is quite complex and includes several lookup tables within the refere
 * Calculate cutoff frequency `f_co`
 * Calculate Surface Area `Stotal` and Volume `PlenumVolume`
 * Calculate distance from inlet to outlet `R`
+* Calculate Area Coefficient `A_f`
 * Apply Offset Angle Effect `AngleEffect`
 * Apply Wall Effect `W_e`
 
@@ -557,6 +558,15 @@ The cutoff frequency  is the frequency above which plane waves no longer propaga
 or
 
 `f_co= 0.586*(SpeedofSound / diameter of the duct` (for round ducts)
+
+### Elbow Effect
+
+From Table 15 of ASHRAE:
+
+| Band, Hz | 50 | 63 | 80 | 100 | 125 | 160 | 200 | 250 | 315 | 400 | 500 | 630 | 800 | 1000 | 1250 | 1600 | 2000 | 2500 | 3150 | 4000 | 5000 |
+|----------|----|----|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|------|------|------|------|------|------|------|------|
+| > fco    | 0  | 0  | 0  | 0   | 0   | 0   | 3   | 6   | 3   | 3   | 2   | 3   | 3   | 2    | 2    | 2    | 2    | 2    | 2    | 2    | 1    |
+| ≤ fco    | 2  | 3  | 6  | 5   | 3   | 0   | -2  | -3  | -1  | 0   | 0   | 0   | 0   | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    |
 
 ### Offset Angle Effect
  
@@ -588,18 +598,43 @@ The lookup tables are as follows:
 | 37.5 degrees | N/A   | 14  | 13  | 4   | 4   | 4   | 5   | 3   | 6    | 6     | 2    | 7  | 5    | 6     | 8  | 10 |
 | 45.0 degrees | N/A   | 20  | 19  | 5   | 6   | 5   | 7   | 3   | 9    | 9     | 3    | 10 | 8    | 9     | 12 | 15 |
 
+### Area Coefficient
+
+The area coefficient `Function PlenumAreaCoefficient(f_input As Double, Vol As Single)`
+
+The values are taken from Table 13 of ASHRAE.
+
+| Band, Hz                                         | 50  | 63  | 80  | 100 | 125 | 160 | 200 | 250 | 315 | 400 | 500 |
+|--------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| <1.5m<sup>3</sup> plenum volume                  | 1.4 | 1.0 | 1.1 | 2.3 | 2.4 | 2.0 | 1.0 | 2.2 | 0.7 | 0.7 | 1.1 |
+| >=1.5m<sup>3</sup> plenum volume                 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.3 | 0.4 | 0.3 | 0.2 | 0.2 |
+
 ### Wall Effect
-The wall effect considers low frequency characteristics of Plenum Transmission Loss(50Hz to 500Hz).  The function to calculate the wall effect takes in frequency as the parameter and applies the values from the lookup table depending on the wall type.
+
+The wall effect considers low frequency characteristics of Plenum Transmission Loss(50Hz to 500Hz).  The function is:
+
+`Function PlenumWallEffect(f As Double, WallType As Integer)`
+
+The values are taken from Table 13 of ASHRAE.
+
+| Band, Hz                            | 50  | 63  | 80  | 100  | 125  | 160  | 200  | 250  | 315  | 400  | 500  |
+|-------------------------------------|-----|-----|-----|------|------|------|------|------|------|------|------|
+| 25mm, 40kg/m3 (fabric facing)       | 1.0 | 1.0 | 2.0 | 2.0  | 2.0  | 3.0  | 4.0  | 5.0  | 6.0  | 8.0  | 9.0  |
+| 50mm, 40kg/m3 (fabric facing)       | 1.0 | 2.0 | 2.0 | 2.0  | 3.0  | 4.0  | 10.0 | 9.0  | 12.0 | 13.0 | 13.0 |
+| 100mm, 40kg/m3 (perf facing)        | 0.0 | 3.0 | 3.0 | 4.0  | 6.0  | 11.0 | 16.0 | 13.0 | 14.0 | 13.0 | 12.0 |
+| 200mm, 40kg/m3 (perf facing)        | 1.0 | 7.0 | 9.0 | 12.0 | 12.0 | 11.0 | 15.0 | 12.0 | 14.0 | 14.0 | 13.0 |
+| 100mm (tuned, no media)             | 0.0 | 1.0 | 2.0 | 1.0  | 1.0  | 0.0  | 4.0  | 1.0  | 5.0  | 7.0  | 8.0  |
+| 100mm, 40kg/m3 (double solid metal) | 0.0 | 3.0 | 7.0 | 6.0  | 4.0  | 2.0  | 3.0  | 1.0  | 2.0  | 1.0  | 0.0  |
 
 ### Transmission Loss
 
 Below the cutoff frequency:
 
-`Min((A_f * Stotal) + W_e + AngleEffect, 20)`
+`PlenumLossOneThirdOctave_ASHRAE=Min((A_f * Stotal) + W_e + AngleEffect, 20)`
 
 Above the cutoff frequency:
 
-`(b * (((OutletArea * Q / (4 * PI * (R ^ 2))) + AbsorptionArea(A_index)) ^ n) + AngleEffect)`
+`PlenumLossOneThirdOctave_ASHRAE(b * (((OutletArea * Q / (4 * PI * (R ^ 2))) + AbsorptionArea(A_index)) ^ n) + AngleEffect)`
 
 where
 
