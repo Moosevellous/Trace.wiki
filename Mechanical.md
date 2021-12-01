@@ -542,16 +542,14 @@ Calculates loss through a plenum, according to ASHRAE method.
 The method is quite complex and includes several lookup tables within the reference document. Implementation has been in one third octave bands, which resolve down to octave bands. The general structure of the calculation is:
 
 * For one-third octave bands:
-
-* Convert input units into metres
-* Calculate cutoff frequency `f_co`
-* Calculate Surface Area `Stotal` and Volume `PlenumVolume`
-* Calculate distance from inlet to outlet `R`
-* Calculate Area Coefficient `A_f`
-* Apply Offset Angle Effect `AngleEffect`
-* Apply Wall Effect `W_e`
-* Calculate the Plenum Transmission Loss above and below the critical frequency
-
+    * Convert input units into metres
+    * Calculate cutoff frequency `f_co`
+    * Calculate Surface Area `Stotal` and Volume `PlenumVolume`
+    * Calculate distance from inlet to outlet `R`
+    * Calculate Area Coefficient `A_f`
+    * Apply Offset Angle Effect `AngleEffect`
+    * Apply Wall Effect `W_e`
+    * Calculate the Plenum Transmission Loss above and below the critical frequency
 * Calculate the transmission loss for Octave Bands, based on the One-third Octave Bands
 
 ### Cutoff Frequency 
@@ -635,11 +633,15 @@ The values are taken from Table 13 of ASHRAE.
 
 Below the cutoff frequency:
 
-`PlenumLossOneThirdOctave_ASHRAE=Min((A_f * Stotal) + W_e + AngleEffect, 20)`
+`PlenumLossOneThirdOctave_ASHRAE = _`
+        `-1 * Application.WorksheetFunction.Min((A_f * Stotal) _`
+        `+ W_e + AngleEffect, 20) 'limit to 20dB, output is negative`
 
 Above the cutoff frequency:
 
-`PlenumLossOneThirdOctave_ASHRAE(b * (((OutletArea * Q / (4 * PI * (R ^ 2))) + AbsorptionArea(A_index)) ^ n) + AngleEffect)`
+`PlenumLossOneThirdOctave_ASHRAE = -1 * (b * (((OutletArea * Q / _`
+        `(4 * Application.WorksheetFunction.Pi() * (R ^ 2))) _`
+        `+ AbsorptionArea(A_index)) ^ n) + AngleEffect)`
 
 where
 
@@ -649,6 +651,8 @@ where
 <a href="#">[Back to top]</a>
 
 ### Conversion to Octaves
+
+If required, the conversion to octaves is done with the following formula:
 
 `PlenumLoss_ASHRAE = 10 * Application.WorksheetFunction.Log10((1 / 3) * _`
         `((10 ^ (Loss1 / 10)) + (10 ^ (Loss2 / 10)) + (10 ^ (Loss3 / 10))))`
