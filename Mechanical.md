@@ -476,18 +476,18 @@ Directivity loss vs angle and frequency for various duct diameters
 | 610      | 135   | -5  | -3  | -10 | -14 | -19  | -26  | -32  | -36  |
 | 610      | 150   | -5  | -4  | -10 | -14 | -20  | -27  | -34  | -38  |
 | 610      | 165   | -5  | -4  | -10 | -15 | -20  | -28  | -34  | -39  |
-| 914      |   0    |0     |0     |0     |0     |0      |0      |0      |0      |
-| 914      |    15   |0     |-1     |-1     |-1     |-3      |-1      |-1      |-3      |
-| 914      |     30  |0     |-2    |-2     |-3     |-6      |-7      |-2      |-7      |
-| 914      |    45   |0     |-2     |-4     |-4     |-8      |-12      |-7      |-13      |
-| 914        |  50     |0     |-3     |-7     |-8     |-11      |-14      |-11      |      -19|
-| 914         |  75     |-1     |-3     |-9     |-11     |-14      |-18      |-15      |-24      |
-| 914         |90       |-2     |-5     |-12     |-14     |-18      | -22     |-22      |  -31    |
-| 914         |105       |-4     |-6     |-14     |-16     |-20      |-23      |-25      |-34      |
-| 914         |120       |-4     |-6     |-14     |-16     |-20      |-23      |-25      |-34      |
-| 914         |135       |-5     |-9     |-17     |-19     |-20      |-25      |-27      |-36      |
-| 914         |150       |-5     |-10     |-20     |-20     |-20      |-26      |-28      |-37      |
-| 914         |165       |-6     |-11     |-20     |-20     |-22      |-27      |-29      |-38      |
+| 914      |  0    |0     |0     |0     |0     |0      |0      |0      |0      |
+| 914      |  15   |0     |-1     |-1     |-1     |-3      |-1      |-1      |-3      |
+| 914      |  30   |0     |-2    |-2     |-3     |-6      |-7      |-2      |-7      |
+| 914      |  45   |0     |-2     |-4     |-4     |-8      |-12      |-7      |-13      |
+| 914      |  50   |0     |-3     |-7     |-8     |-11      |-14      |-11      |      -19|
+| 914      |  75   |-1     |-3     |-9     |-11     |-14      |-18      |-15      |-24      |
+| 914      | 90    |-2     |-5     |-12     |-14     |-18      | -22     |-22      |  -31    |
+| 914      | 105   |-4     |-6     |-14     |-16     |-20      |-23      |-25      |-34      |
+| 914      | 120   |-4     |-6     |-14     |-16     |-20      |-23      |-25      |-34      |
+| 914      |  135  |-5     |-9     |-17     |-19     |-20      |-25      |-27      |-36      |
+| 914      | 150   |-5     |-10     |-20     |-20     |-20      |-26      |-28      |-37      |
+| 914      | 165    -6     |-11     |-20     |-20     |-22      |-27      |-29      |-38      | 
 
 </details>
 
@@ -541,6 +541,8 @@ Calculates loss through a plenum, according to ASHRAE method.
 
 The method is quite complex and includes several lookup tables within the reference document. Implementation has been in one third octave bands, which resolve down to octave bands. The general structure of the calculation is:
 
+* For one-third octave bands:
+
 * Convert input units into metres
 * Calculate cutoff frequency `f_co`
 * Calculate Surface Area `Stotal` and Volume `PlenumVolume`
@@ -548,6 +550,9 @@ The method is quite complex and includes several lookup tables within the refere
 * Calculate Area Coefficient `A_f`
 * Apply Offset Angle Effect `AngleEffect`
 * Apply Wall Effect `W_e`
+* Calculate the Plenum Transmission Loss above and below the critical frequency
+
+* Calculate the transmission loss for Octave Bands, based on the One-third Octave Bands
 
 ### Cutoff Frequency 
 
@@ -642,6 +647,11 @@ where
 `n = -0.359`
 
 <a href="#">[Back to top]</a>
+
+### Conversion to Octaves
+
+`PlenumLoss_ASHRAE = 10 * Application.WorksheetFunction.Log10((1 / 3) * _`
+        `((10 ^ (Loss1 / 10)) + (10 ^ (Loss2 / 10)) + (10 ^ (Loss3 / 10))))`
 
 ## Duct Breakout
 
