@@ -23,6 +23,11 @@ Compares all the options from two sets of variables and saves the result to a de
 
 ![frmOptionsAnalysis.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmOptionsAnalysis.JPG)
 
+- Variable 1: The first line to be varied e.g. dropdown list of fan SWLs
+- Variable 2: The second line to be varied e.g. dropdown list of attenuators
+- Result: The line of the calculation for the final result e.g. the SPL in the room
+- Destination Range: The first line for the results to be printed. Make sure you have enough lines to fit all the options.
+
 Hint: Use the [Row Reference](https://github.com/Moosevellous/Trace/wiki/Row-Functions#row-reference) function to set up the data validation, then select these ranges as your variables.  
 
 <a href="#">[Back to top]</a>
