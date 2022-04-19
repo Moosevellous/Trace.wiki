@@ -28,7 +28,7 @@ Set to convert the row above the selected row by default.
 
 ## Accel/Vel/Disp Convert
 
-TBD
+![frmVibConvert.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmVibConvert.JPG)
 
 <a href="#">[Back to top]</a>
 
