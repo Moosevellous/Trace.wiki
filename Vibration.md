@@ -28,6 +28,8 @@ Set to convert the row above the selected row by default.
 
 ## Accel/Vel/Disp Convert
 
+Conversion between displacement, velocity, and acceleration means multiplying or dividing by **2*pi*f** the correct number of times. Inserts the multiplier at each frequency band and optionally applies styles.
+
 ![frmVibConvert.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmVibConvert.JPG)
 
 <a href="#">[Back to top]</a>
