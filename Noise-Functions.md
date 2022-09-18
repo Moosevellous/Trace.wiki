@@ -217,9 +217,11 @@ Number of sources correction using the formula `10*log(n)`  with `n` input as a 
 
 # 10Log(1/t)
 
-Time correction using the formula `10*log(1/t)` with `t` input as a value in the parameter column.
+Time correction using the formula 
 
-<a href="#">[Back to top]</a>
+$$ Correction_{time} = 10Log\left(\frac{t}{t_0}\right) [dB] $$
+
+with `t` and `t0` input as inputs in the parameter column for time on and reference time, respectively.
 
 
 <a href="#">[Back to top]</a>
