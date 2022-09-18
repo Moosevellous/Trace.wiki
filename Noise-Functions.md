@@ -3,11 +3,11 @@
 |[Air Absorption](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#air-absorption) <br> |
 |[ISO 9613](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#iso9613-2) <br> |
 |Distance Attenuation <br> [Point (spherical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#point-spherical) <br> [Line (cylindrical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#line-cylindrical) <br> [Plane](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#plane-source) <br> [Ratio](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#ratio)|
-|[Area correction](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#area-correction)| 
-|[10log(n)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10logn) <br> |
-|[10log(1/t)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10log1t) <br> | 
-| Room Loss <br> [Classic](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#classic) <br> [RT Method](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#rt-method) <br> [Room Constant](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-constant) |
+|10log <br> [Area correction](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#area-correction) <br> [Parellipiped](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#Parellipiped) <br> [Conformal Surface](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#Conformal-Surface) <br> [10log(n)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10logn) <br> [10log(1/t)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10log1t) <br> | 
 |[Direct Reverberant Sum](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#direct--reverberant-sum)|
+| Room Loss <br> [Classic](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#classic) <br> [RT Method](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#rt-method) <br> [Room Constant](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#room-constant) |
+|[Barrier](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#Barrier)|
+
 
 # Air Absorption _(legacy)_
 
@@ -224,6 +224,17 @@ Time correction using the formula `10*log(1/t)` with `t` input as a value in the
 
 <a href="#">[Back to top]</a>
 
+## Direct / Reverberant Sum
+
+* Scans rows above until it finds a blank line
+* Sums all rows to that point and applies a distance attenuation (point source, 1m) for the Direct Field
+* Sums the same rows and applies a Room Loss (Classic method) for the Reverberant Field
+* Logarithmically sums the paths to that point (SPLSUM)
+* Applies Styles
+
+
+<a href="#">[Back to top]</a>
+
 # Room Loss
 ## Classic
 `Function GetRoomLoss(fstr As String, L As Double, W As Double, H As Double, roomType As String)`
@@ -276,14 +287,13 @@ Time correction using the formula `10*log(1/t)` with `t` input as a value in the
 
 <a href="#">[Back to top]</a>
 
-## Direct / Reverberant Sum
+## Barrier
 
-* Scans rows above until it finds a blank line
-* Sums all rows to that point and applies a distance attenuation (point source, 1m) for the Direct Field
-* Sums the same rows and applies a Room Loss (Classic method) for the Reverberant Field
-* Logarithmically sums the paths to that point (SPLSUM)
-* Applies Styles
+Predicts loss over a barrier using three methods:
+- Kurze Anderson
+- Menounou
+- ISO9613 (Abar)
 
+![Barrier](https://github.com/Moosevellous/Trace/blob/master/img/frmBarrier.JPG)
 
 <a href="#">[Back to top]</a>
-
