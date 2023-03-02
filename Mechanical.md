@@ -648,14 +648,13 @@ where
 `b = 3.505`
 `n = -0.359`
 
-<a href="#">[Back to top]</a>
-
 ### Conversion to Octaves
 
 If required, the conversion to octaves is done with the following formula:
 
-`PlenumLoss_ASHRAE = 10 * Application.WorksheetFunction.Log10((1 / 3) * _`
-        `((10 ^ (Loss1 / 10)) + (10 ^ (Loss2 / 10)) + (10 ^ (Loss3 / 10))))`
+`PlenumLoss_ASHRAE = 10 * Application.WorksheetFunction.Log10((1 / 3) * ((10 ^ (Loss1 / 10)) + (10 ^ (Loss2 / 10)) + (10 ^ (Loss3 / 10))))`
+
+<a href="#">[Back to top]</a>
 
 ## Duct Breakout
 
