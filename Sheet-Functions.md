@@ -1,6 +1,6 @@
 | Go to... |
 |:---- |
-|[Fill in Header Block](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#fill-in-header-block) <br> [Clear Header Block](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#clear-header-block) <br> [Options Analysis](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#options-analysis) <br> [Schedule Builder](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#schedule builder) <br> [Fix References](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#fix-references)|
+|[Fill in Header Block](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#fill-in-header-block) <br> [Clear Header Block](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#clear-header-block) <br> [Options Analysis](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#options-analysis) <br> [Schedule Builder](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#schedule-builder) <br> [Fix References](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#fix-references)|
 
 # Header Block
 
