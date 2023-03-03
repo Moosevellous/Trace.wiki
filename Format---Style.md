@@ -1,6 +1,6 @@
 | Go to... |
 |:---- |
-|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> [Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> [Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
+|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> [Markers][Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#markers) <br> [Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> [Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
 
 # Style
 
@@ -18,6 +18,9 @@ Styles are currently implemented for the following types:
 * Normal
 
 Styles can be selected through the Trace Ribbon (applies to whole row) or through the regular Excel interface (applies to selected cells). The function [Clear](https://github.com/Moosevellous/Trace/wiki/Row-Functions#clear) applies the Trace Normal style.
+
+# Markers
+TBC
 
 # Units
 
