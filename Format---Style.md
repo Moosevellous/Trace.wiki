@@ -1,9 +1,6 @@
 | Go to... |
 |:---- |
-|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> 
-[Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> 
-[Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> 
-[Options Analysis](https://github.com/Moosevellous/Trace/wiki/Format---Style#options-analysis) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
+|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> [Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> [Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> [Options Analysis](https://github.com/Moosevellous/Trace/wiki/Format---Style#options-analysis) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
 
 # Style
 
