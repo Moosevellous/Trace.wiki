@@ -1,6 +1,6 @@
 | Go to... |
 |:---- |
-|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> [Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> [Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> [Options Analysis](https://github.com/Moosevellous/Trace/wiki/Format---Style#options-analysis) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
+|[Style](https://github.com/Moosevellous/Trace/wiki/Format---Style#style) <br> [Units](https://github.com/Moosevellous/Trace/wiki/Format---Style#units) <br> [Target](https://github.com/Moosevellous/Trace/wiki/Format---Style#target) <br> [Format Borders](https://github.com/Moosevellous/Trace/wiki/Format---Style#format-borders) <br> [Plot](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#plot) <br> [Heat Map](https://github.com/Moosevellous/Trace/wiki/Sheet-Functions#heat-map) |
 
 # Style
 
@@ -40,20 +40,6 @@ Applies colouring to the cells using a 'traffic light' system. Conditional forma
 ![frmTarget.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmTarget.JPG)
 
 Formatting may be applied to whole numbers or to the maximum allowable level, accounting for rounding of values up to 0.4dB above the target.
-
-# Options Analysis
-Compares all the options from two sets of variables and saves the result to a destination range. 
-
-![frmOptionsAnalysis.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmOptionsAnalysis.JPG)
-
-- Variable 1: The first line to be varied e.g. dropdown list of fan SWLs
-- Variable 2: The second line to be varied e.g. dropdown list of attenuators
-- Result: The line of the calculation for the final result e.g. the SPL in the room
-- Destination Range: The first line for the results to be printed. Make sure you have enough lines to fit all the options.
-
-Hint: Use the [Row Reference](https://github.com/Moosevellous/Trace/wiki/Row-Functions#row-reference) function to set up the data validation, then select these ranges as your variables.  
-
-<a href="#">[Back to top]</a>
 
 # Format Borders
 
