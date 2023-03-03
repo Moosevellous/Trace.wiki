@@ -19,8 +19,12 @@ Styles are currently implemented for the following types:
 
 Styles can be selected through the Trace Ribbon (applies to whole row) or through the regular Excel interface (applies to selected cells). The function [Clear](https://github.com/Moosevellous/Trace/wiki/Row-Functions#clear) applies the Trace Normal style.
 
+<a href="#">[Back to top]</a>
+
 # Markers
 TBC
+
+<a href="#">[Back to top]</a>
 
 # Units
 
@@ -36,6 +40,8 @@ Formatting to cells is applied through the NumberFormat attribute in VBA. Format
 * Pascals (Pa)
 * Directivity (Q)
 
+<a href="#">[Back to top]</a>
+
 # Target
 
 Applies colouring to the cells using a 'traffic light' system. Conditional formatting will be applied to the correct columns to indicate when the target it met, marginal or exceeds in a 'traffic light' format.
@@ -43,6 +49,8 @@ Applies colouring to the cells using a 'traffic light' system. Conditional forma
 ![frmTarget.JPG](https://github.com/Moosevellous/Trace/blob/master/img/frmTarget.JPG)
 
 Formatting may be applied to whole numbers or to the maximum allowable level, accounting for rounding of values up to 0.4dB above the target.
+
+<a href="#">[Back to top]</a>
 
 # Format Borders
 
