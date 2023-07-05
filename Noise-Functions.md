@@ -174,7 +174,7 @@ The formula is therefore: `10*log(Q/2*PI*R)`
 <a href="#">[Back to top]</a>
 
 ## Plane 
-`-10*LOG(H*L)+10*LOG(ATAN((H*L)/(L*R*SQRT((H^2)+(L^2)+(4*R^2)))))-2`
+`-10*LOG(H*L)+10*LOG(ATAN((H*L)/(2*R*SQRT((H^2)+(L^2)+(4*R^2)))))-2`
 
 For a plane source, the attenuation depends on 3 variables. The height of the plane, the width of the plane, and the distance from the plane (H, L, and R respectively).
 
