@@ -155,7 +155,7 @@ To estimate the sound levels from pumps, the estimator tool uses the method from
 
 The Pump estimator tool looks like this:
 
-![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPump.JPG)
+![frmEstPumpLw.jpg](https://github.com/Moosevellous/Trace/blob/master/img/frmEstPumpLw.JPG)
 
 The corrections to derive sound pressure at 1m are as follows:
 
