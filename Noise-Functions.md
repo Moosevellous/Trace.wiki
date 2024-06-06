@@ -294,7 +294,7 @@ with `t` and `t0` input as inputs in the parameter column for time on and refere
 Predicts loss over a barrier using three methods:
 - Kurze Anderson
 - Menounou
-- ISO9613 (Abar)
+- ISO9613 (Abar) ![(see above)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#iso-9613-2)
 
 ![Barrier](https://github.com/Moosevellous/Trace/blob/master/img/frmBarrier.JPG)
 
