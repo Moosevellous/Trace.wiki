@@ -1,7 +1,7 @@
 |Go to... |
 |:--- |
 |[Air Absorption](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#air-absorption) <br> |
-|[ISO 9613](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#iso9613-2) <br> |
+|[ISO 9613](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#iso-9613-2) <br> |
 |Distance Attenuation <br> [Point (spherical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#point-spherical) <br> [Line (cylindrical)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#line-cylindrical) <br> [Plane](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#plane) <br> [Ratio](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#ratio)|
 |10log <br> [Area correction](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#area-correction) <br> [Parellipiped](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#Parellipiped) <br> [Conformal Surface](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#Conformal-Surface) <br> [10log(n)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10logn) <br> [10log(1/t)](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#10log1t) <br> | 
 |[Direct Reverberant Sum](https://github.com/Moosevellous/Trace/wiki/Noise-Functions#direct--reverberant-sum)|
