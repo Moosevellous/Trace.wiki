@@ -170,7 +170,7 @@ This is the frequency where the filter crosses over the filter in the adjacent b
 
 | Symbol | Operator | Formula |
 | --- | --- | --- |
-| "upper" | upper cutoff frequency | `fm * G ^ (1 / (2 * bandwidth))` |
-| "lower" | Greater Than or Equal To | `fm * G ^ (-1 / (2 * bandwidth))` |
+| "upper" | Less than  | `fm * G ^ (1 / (2 * bandwidth))` |
+| "lower" | Greater than or equal to | `fm * G ^ (-1 / (2 * bandwidth))` |
 
 <a href="#">[Back to top]</a>
