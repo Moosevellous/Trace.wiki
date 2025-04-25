@@ -1,15 +1,24 @@
 |Go to...| 
 |:--- |
-| Arithmetic <br>
-Logarithmics <br> [SPLSUM](https://github.com/Moosevellous/Trace/wiki/Basics#splsum) <br> [SPLAV](https://github.com/Moosevellous/Trace/wiki/Basics#splav)  <br> [SPLMINUS](https://github.com/Moosevellous/Trace/wiki/Basics#splminus)   <br> Conditionals <br> [SPLSUMIF](https://github.com/Moosevellous/Trace/wiki/Basics#splsumif)  <br> [SPLAVIF](https://github.com/Moosevellous/Trace/wiki/Basics#splavif) | 
+| Arithmetic <br> Sum <br> Average <br> Logarithmics <br> [SPLSUM](https://github.com/Moosevellous/Trace/wiki/Basics#splsum) <br> [SPLAV](https://github.com/Moosevellous/Trace/wiki/Basics#splav)  <br> [SPLMINUS](https://github.com/Moosevellous/Trace/wiki/Basics#splminus)   <br> Conditionals <br> [SPLSUMIF](https://github.com/Moosevellous/Trace/wiki/Basics#splsumif)  <br> [SPLAVIF](https://github.com/Moosevellous/Trace/wiki/Basics#splavif) | 
 | Building Acoustics <br> Composite TL <br> [Mass-Air-Mass](https://github.com/Moosevellous/Trace/wiki/Basics#mass-air-mass-calculator) <br> Mass law <br> Room to room TL <br> Inside to Outside <br> Diffusivity Correction, Cd |
 | Misc. <br> Fan Speed Correction <br> [Frequency Band Cutoff](https://github.com/Moosevellous/Trace/wiki/Basics#frequency-band-cutoff) <br> [Speed of Sound](https://github.com/Moosevellous/Trace/wiki/Basics#speed-of-sound) <br> [Wavelength](https://github.com/Moosevellous/Trace/wiki/Basics#wavelength) 
 
-All buttons in the Basics group call the same form, which looks like this:
+Many buttons in the Basics group call the same form, which looks like this:
 
 ![Basics Form](https://github.com/Moosevellous/Trace/blob/master/img/frmBasics.JPG)
 
 The form applies the formulas to the correct ranges of cells, depending on sheet type and applies styles if checkbox is selected.
+
+# Arithmetic
+
+## SUM
+
+Linear sum of input ranges, very useful for adding losses and gains.
+
+## AVERAGE
+
+Linear average of input ranges. It's a valid assumption when the distribution of the values isn't logarithmic.
 
 # Logarithmics
 
