@@ -1,7 +1,6 @@
 |Go to...| 
 |:--- |
 | Arithmetic <br>
-[
 Logarithmics <br> [SPLSUM](https://github.com/Moosevellous/Trace/wiki/Basics#splsum) <br> [SPLAV](https://github.com/Moosevellous/Trace/wiki/Basics#splav)  <br> [SPLMINUS](https://github.com/Moosevellous/Trace/wiki/Basics#splminus)   <br> Conditionals <br> [SPLSUMIF](https://github.com/Moosevellous/Trace/wiki/Basics#splsumif)  <br> [SPLAVIF](https://github.com/Moosevellous/Trace/wiki/Basics#splavif) | 
 | Building Acoustics <br>
 Composite TL <br>
