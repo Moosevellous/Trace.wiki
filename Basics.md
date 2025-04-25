@@ -87,6 +87,54 @@ Logarithmically averages the cells from SumRange if the Condition is met (see [C
 
 <a href="#">[Back to top]</a>
 
+# Building Acoustics
+
+## Composite TL 
+
+Calculates the transmission loss of a combined system, by weighting the performances against their areas.
+
+`Function CompositeTL(TL_Range As Range, AreaRange As Range) As Variant`
+
+<a href="#">[Back to top]</a>
+
+## Mass-air-mass 
+
+Calculates the mass-air-mass resonance of a two leaf system, based on the surface density of the leaves and the cavity spacing.
+
+`Function MassAirMass(m1 As Double, m2 As Double, CavitySpace As Double, Optional vAirTemp As Variant)`
+
+![Mass-Air-Mass Form](https://github.com/Moosevellous/Trace/blob/master/img/frmMAM.JPG)
+
+<a href="#">[Back to top]</a>
+
+## Mass law 
+
+The mass law line, which sets the upper limit for the transmission loss of a partition based on it's surface density.
+
+`MassLaw = (20 * Application.WorksheetFunction.Log10(freq * SurfaceDensity) - 48)`
+
+<a href="#">[Back to top]</a>
+
+## Room to room TL 
+Builds a calculation for transmission of sound from one room to another. Requires 9 lines of free space.
+
+<a href="#">[Back to top]</a>
+
+## Inside to Outside 
+Builds a calculation for transmission of sound from one room to another. Requires 6 lines of free space.
+<a href="#">[Back to top]</a>
+
+## Diffusivity Correction, Cd
+This is a term defined as part of ISO 12354-4. The definitions state: <br>
+From ISO 12354-4 Table B1: Indication of the diffusivity term for different rooms <br>
+Cd=-6dB for Relatively small uniformly shaped rooms (diffuse field); in front of reflecting surface <br>
+Cd=-3dB for Relatively small uniformly shaped rooms (diffuse field); in front of absorbing surface <br>
+Cd=-5dB for Large flat or long halls, many sources (average industrial building); in front of reflecting surface <br>
+Cd=-3dB for Industrial building, few dominating directional sources; in front of reflecting surface <br>
+Cd=0dB for Industrial building, few dominating directional sources; in front of absorbing surface 
+
+<a href="#">[Back to top]</a>
+
 # Misc. 
 
 ## Wavelength
@@ -124,15 +172,5 @@ This is the frequency where the filter crosses over the filter in the adjacent b
 | --- | --- | --- |
 | "upper" | upper cutoff frequency | `fm * G ^ (1 / (2 * bandwidth))` |
 | "lower" | Greater Than or Equal To | `fm * G ^ (-1 / (2 * bandwidth))` |
-
-<a href="#">[Back to top]</a>
-
-## Mass-air-mass Calculator
-
-Calculates the mass-air-mass resonance of a two leaf system, based on the surface density of the leaves and the cavity spacing.
-
-`Function MassAirMass(m1 As Double, m2 As Double, CavitySpace As Double, Optional vAirTemp As Variant)`
-
-![Mass-Air-Mass Form](https://github.com/Moosevellous/Trace/blob/master/img/frmMAM.JPG)
 
 <a href="#">[Back to top]</a>
